@@ -11,7 +11,10 @@ https://docs.djangoproject.com/en/5.1/ref/settings/
 """
 
 from pathlib import Path
+import os
+from dotenv import load_dotenv
 
+load_dotenv()
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -25,8 +28,7 @@ SECRET_KEY = 'django-insecure-a9s%ur*(3ywgq=xl1ol89h!=)*d*iwi(=d$&p#fa+$!%l7sdr6
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
-
+ALLOWED_HOSTS = ["*"]
 
 # Application definition
 
@@ -54,7 +56,7 @@ ROOT_URLCONF = 'sql_django.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        "DIRS": [os.path.join(BASE_DIR, "templates")],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -74,31 +76,31 @@ WSGI_APPLICATION = 'sql_django.wsgi.application'
 # https://docs.djangoproject.com/en/5.1/ref/settings/#databases
 
 DATABASES = {
-    'mysql_db': {
+    'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'nazwa_bazy_mysql',  
-        'USER': 'uzytkownik_mysql',  
-        'PASSWORD': 'haslo_mysql', 
+        'NAME': 'djangosql',  
+        'USER': 'Majkel14xd',  
+        'PASSWORD': os.getenv('DATABASE_MYSQL_PASSWORD'),
         'HOST': 'localhost',  
         'PORT': '3306', 
     },
-    'oracle_db': {
+    'oracle': {
         'ENGINE': 'django.db.backends.oracle',
-        'NAME': 'nazwa_bazy_oracle', 
-        'USER': 'uzytkownik_oracle', 
-        'PASSWORD': 'haslo_oracle', 
+        'NAME': 'djangosql', 
+        'USER': 'c##admin', 
+        'PASSWORD': os.getenv('DATABASE_ORACLE_PASSWORD'),
         'HOST': 'localhost', 
         'PORT': '1521',  
     },
-    'mssql_db': {
-        'ENGINE': 'mssql_backend',
-        'NAME': 'nazwa_bazy_mssql',  
-        'USER': 'uzytkownik_mssql',  
-        'PASSWORD': 'haslo_mssql', 
-        'HOST': 'localhost',  
-        'PORT': '1433', 
+    'mssql': {
+        'ENGINE': 'mssql',
+        'NAME': 'djangosql',  
+        'USER': 'sa',  
+        'PASSWORD': os.getenv('DATABASE_MSSQL_PASSWORD'),
+        'HOST': r'Komputer-Michal\SQLEXPRESS',  
+        'PORT': '', 
         'OPTIONS': {
-            'driver': 'SQL Server Native Client 16.0',  
+            'driver': 'ODBC Driver 17 for SQL Server',  
         },
     },
 }
@@ -126,14 +128,18 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/5.1/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = "pl"
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'Europe/Warsaw'
 
 USE_I18N = True
 
 USE_TZ = True
 
+STATIC_URL = "/static/"
+STATICFILES_DIRS = [
+    os.path.join(BASE_DIR, "sqlapp", "static"),
+]
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.1/howto/static-files/
