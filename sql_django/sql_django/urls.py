@@ -16,7 +16,22 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from sqlapp import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path("", views.index, name="index"),
+    path("mysql/", views.indexmysql, name="mysql"),
+    path("oracle/", views.indexoracle, name="oracle"),
+    path("mssql/", views.indexmssql, name="mssql"),
+    path("mssql/CRUD/", views.CRUDmssql, name="CRUDmssql"),
+    path("mssql/SQLInjection/", views.SQLInjectionmssql, name="SQLInjectionmssql"),
+    path("mssql/Transaction/", views.Transactionmssql, name="Transactionmssql"),
+    path("mysql/CRUD/", views.CRUDmysql, name="CRUDmysql"),
+    path("mysql/SQLInjection/", views.SQLInjectionmysql, name="SQLInjectionmysql"),
+    path("mysql/Transaction/", views.Transactionmysql, name="Transactionmysql"),
+    path("oracle/CRUD/", views.CRUDoracle, name="CRUDoracle"),
+    path("oracle/SQLInjection/", views.SQLInjectionoracle, name="SQLInjectionoracle"),
+    path("oracle/Transaction/", views.Transactionoracle, name="Transactionoracle"),
+
 ]
