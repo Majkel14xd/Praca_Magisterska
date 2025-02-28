@@ -1,0 +1,14 @@
+CREATE TABLE Test (
+    ID BIGINT IDENTITY (1, 1) PRIMARY KEY,
+    Name NVARCHAR (255) NOT NULL,
+    Description NVARCHAR (MAX),
+    CreatedAt DATETIME2 DEFAULT SYSDATETIME (),
+    ModifiedAt DATETIME2 NULL,
+    Status TINYINT NOT NULL CHECK (Status IN (0, 1, 2, 3)),
+    Amount DECIMAL(18, 4) NOT NULL,
+    LargeText XML NULL,
+    BinaryData VARBINARY(MAX) NULL,
+    JsonData NVARCHAR (MAX) NULL,
+    INDEX IX_Test_Name NONCLUSTERED (Name),
+    INDEX IX_Test_Status NONCLUSTERED (Status)
+);
