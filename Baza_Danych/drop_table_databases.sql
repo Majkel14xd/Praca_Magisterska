@@ -6,7 +6,7 @@ DROP TABLE produkty CASCADE CONSTRAINT;
 
 DROP TABLE stanowisko CASCADE CONSTRAINT;
 
-
+DROP TABLE django_migrations CASCADE CONSTRAINT;;
 DROP TABLE sprzedaz;
 
 DROP TABLE pracownicy;
@@ -14,3 +14,5 @@ DROP TABLE pracownicy;
 DROP TABLE produkty;
 
 DROP TABLE stanowisko;
+
+DROP TABLE django_migrations;

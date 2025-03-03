@@ -6,3 +6,4 @@ DROP TABLE produkty;
 
 DROP TABLE stanowisko;
 
+DROP TABLE django_migrations;

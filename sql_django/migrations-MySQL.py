@@ -8,24 +8,28 @@ def measure_migration():
 
     start_time = time.time()
     process = psutil.Process(os.getpid())
-    cpu_usage_before = process.cpu_percent(interval=None)
+
+    # Poczekaj chwilę na rzeczywisty pomiar CPU
+    cpu_usage_before = psutil.cpu_percent(interval=1.0)
     memory_usage_before = process.memory_info().rss / (1024 * 1024)
 
     try:
-        result = subprocess.run(["python", "manage.py", "migrate","--database=default"], capture_output=True, text=True, check=True)
+        result = subprocess.run(["python", "manage.py", "migrate", "--database=default"], capture_output=True, text=True, check=True)
         print(result.stdout)  # Wyświetlenie outputu migracji
         if result.stderr:
             print("Błędy:", result.stderr)
     except subprocess.CalledProcessError as e:
-        print(f"{e.stderr}")
+        print(f"Błąd: {e.stderr}")
         return
 
     end_time = time.time()
-    cpu_usage_after = process.cpu_percent(interval=1.0)
+
+    # Ponowny pomiar CPU
+    cpu_usage_after = psutil.cpu_percent(interval=1.0)
     memory_usage_after = process.memory_info().rss / (1024 * 1024)
 
     execution_time = end_time - start_time
-    cpu_usage = cpu_usage_after
+    cpu_usage = cpu_usage_after - cpu_usage_before
     memory_usage = memory_usage_after - memory_usage_before
 
     print(f"\nMigracja zakończona!")

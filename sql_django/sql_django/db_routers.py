@@ -1,5 +1,3 @@
-from django.db import models
-
 class MySQL:
     route_app_labels = {'MySQL'}
 
@@ -27,7 +25,7 @@ class MySQL:
         return None
 
 class MSSQL:
-    route_app_labels = {'auth', 'contenttypes', 'sessions', 'admin', 'MSSQL'}
+    route_app_labels = {'MSSQL'}
 
     def db_for_read(self, model, **hints):
         if model._meta.app_label in self.route_app_labels:
@@ -53,7 +51,7 @@ class MSSQL:
         return None
 
 class Oracle:
-    route_app_labels = {'auth', 'contenttypes', 'sessions', 'admin', 'Oracle'}
+    route_app_labels = {'Oracle'}
 
     def db_for_read(self, model, **hints):
         if model._meta.app_label in self.route_app_labels:

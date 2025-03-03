@@ -1,0 +1,9 @@
+Django
+Faker
+psutil
+python-dotenv
+dotenv
+pyodbc
+mssql-django
+cx-Oracle
+mysqlclient

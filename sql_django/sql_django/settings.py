@@ -101,7 +101,8 @@ DATABASES = {
         'NAME': 'djangosql',  
         'USER': 'sa',  
         'PASSWORD': os.getenv('DATABASE_MSSQL_PASSWORD'),
-        'HOST': r'Komputer-Michal\SQLEXPRESS',  
+        'HOST': r'DESKTOP-2V1BHVD\SQLEXPRESS',  
+        #'HOST': r'Komputer-Michal\SQLEXPRESS',  
         'PORT': '', 
         'OPTIONS': {
             'driver': 'ODBC Driver 17 for SQL Server',  
