@@ -1,0 +1,16 @@
+DROP TABLE sprzedaz CASCADE CONSTRAINT;
+
+DROP TABLE pracownicy CASCADE CONSTRAINT;
+
+DROP TABLE produkty CASCADE CONSTRAINT;
+
+DROP TABLE stanowisko CASCADE CONSTRAINT;
+
+
+DROP TABLE sprzedaz;
+
+DROP TABLE pracownicy;
+
+DROP TABLE produkty;
+
+DROP TABLE stanowisko;

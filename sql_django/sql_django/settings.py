@@ -40,6 +40,9 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'sqlapp',
+    'MSSQL',
+    'MySQL',
+    'Oracle',
 ]
 
 MIDDLEWARE = [
@@ -77,7 +80,7 @@ WSGI_APPLICATION = 'sql_django.wsgi.application'
 # https://docs.djangoproject.com/en/5.1/ref/settings/#databases
 
 DATABASES = {
-    'default': {
+      'default': {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'djangosql',  
         'USER': 'Majkel14xd',  
@@ -105,7 +108,7 @@ DATABASES = {
         },
     },
 }
-
+DATABASE_ROUTERS = ['sql_django.db_routers.MySQL', 'sql_django.db_routers.Oracle', 'sql_django.db_routers.MSSQL']
 
 # Password validation
 # https://docs.djangoproject.com/en/5.1/ref/settings/#auth-password-validators
