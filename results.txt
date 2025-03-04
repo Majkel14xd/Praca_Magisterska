@@ -1,3 +1,30 @@
+PS C:\Studia 24_25_pliki\Praca_Magisterska\sql_django> py .\makemigrations-MSSQL.py
+Rozpoczynanie Tworzenie migracji ...
+Migrations for 'MSSQL':
+  MSSQL\migrations\0001_initial.py
+    - Create model pracownicy
+    - Create model produkty
+    - Create model stanowisko
+    - Create model sprzedaz
+    - Add field id_stanowiska to pracownicy
+
+Błędy: System check identified some issues:
+
+WARNINGS:
+pracownicy: (models.W035) db_table 'pracownicy' is used by multiple models: MSSQL.pracownicy, MySQL.pracownicy, Oracle.pracownicy.
+        HINT: You have configured settings.DATABASE_ROUTERS. Verify that MSSQL.pracownicy, MySQL.pracownicy, Oracle.pracownicy are correctly routed to separate databases.
+produkty: (models.W035) db_table 'produkty' is used by multiple models: MSSQL.produkty, MySQL.produkty, Oracle.produkty.
+        HINT: You have configured settings.DATABASE_ROUTERS. Verify that MSSQL.produkty, MySQL.produkty, Oracle.produkty are correctly routed to separate databases.
+sprzedaz: (models.W035) db_table 'sprzedaz' is used by multiple models: MSSQL.sprzedaz, MySQL.sprzedaz, Oracle.sprzedaz.
+        HINT: You have configured settings.DATABASE_ROUTERS. Verify that MSSQL.sprzedaz, MySQL.sprzedaz, Oracle.sprzedaz are correctly routed to separate databases.
+stanowisko: (models.W035) db_table 'stanowisko' is used by multiple models: MSSQL.stanowisko, MySQL.stanowisko, Oracle.stanowisko.
+        HINT: You have configured settings.DATABASE_ROUTERS. Verify that MSSQL.stanowisko, MySQL.stanowisko, Oracle.stanowisko are correctly routed to separate databases.
+
+
+Tworzenie migracji zakończona!
+Czas wykonania: 8.72 sekund
+Zużycie CPU przez proces: 36.90%
+Zużycie RAM przez proces: 0.69 MB
 PS C:\Studia 24_25_pliki\Praca_Magisterska\sql_django> py .\makemigrations-MySQL.py
 Rozpoczynanie tworzenia migracji...
 Migrations for 'MySQL':
@@ -22,30 +49,9 @@ stanowisko: (models.W035) db_table 'stanowisko' is used by multiple models: MSSQ
 
 
 Tworzenie migracji zakończone!
-Czas wykonania: 2.00 sekund
-Zużycie CPU przez proces: 9.20%
-Zużycie RAM przez proces: 0.82 MB
-PS C:\Studia 24_25_pliki\Praca_Magisterska\sql_django> py .\makemigrations-MSSQL.py
-Rozpoczynanie Tworzenie migracji ...
-No changes detected in app 'MSSQL'
-
-Błędy: System check identified some issues:
-
-WARNINGS:
-pracownicy: (models.W035) db_table 'pracownicy' is used by multiple models: MSSQL.pracownicy, MySQL.pracownicy, Oracle.pracownicy.
-        HINT: You have configured settings.DATABASE_ROUTERS. Verify that MSSQL.pracownicy, MySQL.pracownicy, Oracle.pracownicy are correctly routed to separate databases.
-produkty: (models.W035) db_table 'produkty' is used by multiple models: MSSQL.produkty, MySQL.produkty, Oracle.produkty.
-        HINT: You have configured settings.DATABASE_ROUTERS. Verify that MSSQL.produkty, MySQL.produkty, Oracle.produkty are correctly routed to separate databases.
-sprzedaz: (models.W035) db_table 'sprzedaz' is used by multiple models: MSSQL.sprzedaz, MySQL.sprzedaz, Oracle.sprzedaz.
-        HINT: You have configured settings.DATABASE_ROUTERS. Verify that MSSQL.sprzedaz, MySQL.sprzedaz, Oracle.sprzedaz are correctly routed to separate databases.
-stanowisko: (models.W035) db_table 'stanowisko' is used by multiple models: MSSQL.stanowisko, MySQL.stanowisko, Oracle.stanowisko.
-        HINT: You have configured settings.DATABASE_ROUTERS. Verify that MSSQL.stanowisko, MySQL.stanowisko, Oracle.stanowisko are correctly routed to separate databases.
-
-
-Tworzenie migracji zakończona!
-Czas wykonania: 1.82 sekund
-Zużycie CPU przez proces: 34.40%
-Zużycie RAM przez proces: 0.61 MB
+Czas wykonania: 6.63 sekund
+Zużycie CPU przez proces: 26.10%
+Zużycie RAM przez proces: 0.64 MB
 PS C:\Studia 24_25_pliki\Praca_Magisterska\sql_django> py .\makemigrations-Oracle.py
 Rozpoczynanie tworzenia migracji...
 Migrations for 'Oracle':
@@ -70,54 +76,10 @@ stanowisko: (models.W035) db_table 'stanowisko' is used by multiple models: MSSQ
 
 
 Tworzenie migracji zakończone!
-Czas wykonania: 1.95 sekund
-Zużycie CPU przez proces: -19.30%
-Zużycie RAM przez proces: 0.66 MB
-PS C:\Studia 24_25_pliki\Praca_Magisterska\sql_django> py .\migrations-Oracle.py
-Rozpoczynanie migracji...
-Operations to perform:
-  Apply all migrations: MSSQL, MySQL, Oracle, admin, auth, contenttypes, sessions
-Running migrations:
-  Applying MSSQL.0001_initial... OK
-  Applying MySQL.0001_initial... OK
-  Applying Oracle.0001_initial... OK
-  Applying contenttypes.0001_initial... OK
-  Applying auth.0001_initial... OK
-  Applying admin.0001_initial... OK
-  Applying admin.0002_logentry_remove_auto_add... OK
-  Applying admin.0003_logentry_add_action_flag_choices... OK
-  Applying contenttypes.0002_remove_content_type_name... OK
-  Applying auth.0002_alter_permission_name_max_length... OK
-  Applying auth.0003_alter_user_email_max_length... OK
-  Applying auth.0004_alter_user_username_opts... OK
-  Applying auth.0005_alter_user_last_login_null... OK
-  Applying auth.0006_require_contenttypes_0002... OK
-  Applying auth.0007_alter_validators_add_error_messages... OK
-  Applying auth.0008_alter_user_username_max_length... OK
-  Applying auth.0009_alter_user_last_name_max_length... OK
-  Applying auth.0010_alter_group_name_max_length... OK
-  Applying auth.0011_update_proxy_permissions... OK
-  Applying auth.0012_alter_user_first_name_max_length... OK
-  Applying sessions.0001_initial... OK
-
-Błędy: System check identified some issues:
-
-WARNINGS:
-pracownicy: (models.W035) db_table 'pracownicy' is used by multiple models: MSSQL.pracownicy, MySQL.pracownicy, Oracle.pracownicy.
-        HINT: You have configured settings.DATABASE_ROUTERS. Verify that MSSQL.pracownicy, MySQL.pracownicy, Oracle.pracownicy are correctly routed to separate databases.
-produkty: (models.W035) db_table 'produkty' is used by multiple models: MSSQL.produkty, MySQL.produkty, Oracle.produkty.
-        HINT: You have configured settings.DATABASE_ROUTERS. Verify that MSSQL.produkty, MySQL.produkty, Oracle.produkty are correctly routed to separate databases.
-sprzedaz: (models.W035) db_table 'sprzedaz' is used by multiple models: MSSQL.sprzedaz, MySQL.sprzedaz, Oracle.sprzedaz.
-        HINT: You have configured settings.DATABASE_ROUTERS. Verify that MSSQL.sprzedaz, MySQL.sprzedaz, Oracle.sprzedaz are correctly routed to separate databases.
-stanowisko: (models.W035) db_table 'stanowisko' is used by multiple models: MSSQL.stanowisko, MySQL.stanowisko, Oracle.stanowisko.
-        HINT: You have configured settings.DATABASE_ROUTERS. Verify that MSSQL.stanowisko, MySQL.stanowisko, Oracle.stanowisko are correctly routed to separate databases.
-
-
-Migracja zakończona!
-Czas wykonania: 2.23 sekund
-Zużycie CPU przez proces: 0.40%
+Czas wykonania: 2.79 sekund
+Zużycie CPU przez proces: 17.20%
 Zużycie RAM przez proces: 0.64 MB
-PS C:\Studia 24_25_pliki\Praca_Magisterska\sql_django> py .\migrations-MySQL.py
+PS C:\Studia 24_25_pliki\Praca_Magisterska\sql_django> py ./migrations-MSSQL.py
 Rozpoczynanie migracji...
 Operations to perform:
   Apply all migrations: MSSQL, MySQL, Oracle, admin, auth, contenttypes, sessions
@@ -158,10 +120,10 @@ stanowisko: (models.W035) db_table 'stanowisko' is used by multiple models: MSSQ
 
 
 Migracja zakończona!
-Czas wykonania: 2.28 sekund
-Zużycie CPU przez proces: -1.10%
-Zużycie RAM przez proces: 0.65 MB
-PS C:\Studia 24_25_pliki\Praca_Magisterska\sql_django> py .\migrations-MSSQL.py
+Czas wykonania: 6.72 sekund
+Zużycie CPU przez proces: -4.20%
+Zużycie RAM przez proces: 0.69 MB
+PS C:\Studia 24_25_pliki\Praca_Magisterska\sql_django> py ./migrations-MySQL.py
 Rozpoczynanie migracji...
 Operations to perform:
   Apply all migrations: MSSQL, MySQL, Oracle, admin, auth, contenttypes, sessions
@@ -202,7 +164,51 @@ stanowisko: (models.W035) db_table 'stanowisko' is used by multiple models: MSSQ
 
 
 Migracja zakończona!
-Czas wykonania: 3.81 sekund
-Zużycie CPU przez proces: 2.30%
-Zużycie RAM przez proces: 0.64 MB
+Czas wykonania: 6.90 sekund
+Zużycie CPU przez proces: -2.10%
+Zużycie RAM przez proces: 0.62 MB
+PS C:\Studia 24_25_pliki\Praca_Magisterska\sql_django> py ./migrations-Oracle.py
+Rozpoczynanie migracji...
+Operations to perform:
+  Apply all migrations: MSSQL, MySQL, Oracle, admin, auth, contenttypes, sessions
+Running migrations:
+  Applying MSSQL.0001_initial... OK
+  Applying MySQL.0001_initial... OK
+  Applying Oracle.0001_initial... OK
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying sessions.0001_initial... OK
+
+Błędy: System check identified some issues:
+
+WARNINGS:
+pracownicy: (models.W035) db_table 'pracownicy' is used by multiple models: MSSQL.pracownicy, MySQL.pracownicy, Oracle.pracownicy.
+        HINT: You have configured settings.DATABASE_ROUTERS. Verify that MSSQL.pracownicy, MySQL.pracownicy, Oracle.pracownicy are correctly routed to separate databases.
+produkty: (models.W035) db_table 'produkty' is used by multiple models: MSSQL.produkty, MySQL.produkty, Oracle.produkty.
+        HINT: You have configured settings.DATABASE_ROUTERS. Verify that MSSQL.produkty, MySQL.produkty, Oracle.produkty are correctly routed to separate databases.
+sprzedaz: (models.W035) db_table 'sprzedaz' is used by multiple models: MSSQL.sprzedaz, MySQL.sprzedaz, Oracle.sprzedaz.
+        HINT: You have configured settings.DATABASE_ROUTERS. Verify that MSSQL.sprzedaz, MySQL.sprzedaz, Oracle.sprzedaz are correctly routed to separate databases.
+stanowisko: (models.W035) db_table 'stanowisko' is used by multiple models: MSSQL.stanowisko, MySQL.stanowisko, Oracle.stanowisko.
+        HINT: You have configured settings.DATABASE_ROUTERS. Verify that MSSQL.stanowisko, MySQL.stanowisko, Oracle.stanowisko are correctly routed to separate databases.
+
+
+Migracja zakończona!
+Czas wykonania: 6.41 sekund
+Zużycie CPU przez proces: 21.00%
+Zużycie RAM przez proces: 0.63 MB
 PS C:\Studia 24_25_pliki\Praca_Magisterska\sql_django>

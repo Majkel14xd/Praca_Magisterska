@@ -15,7 +15,7 @@ def measure_makemigration():
 
     try:
         result = subprocess.run(["python", "manage.py", "makemigrations", "MSSQL"], capture_output=True, text=True, check=True)
-        print(result.stdout)  # Wyświetlenie outputu migracji
+        print(result.stdout)  
         if result.stderr:
             print("Błędy:", result.stderr)
     except subprocess.CalledProcessError as e:

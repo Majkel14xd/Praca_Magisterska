@@ -46,5 +46,5 @@ def save_to_file(statements, filename):
 if __name__ == "__main__":
     insert_statements = generate_insert_statements()
     current_dir = os.path.dirname(os.path.abspath(__file__))
-    output_file = os.path.join(current_dir, 'INSERT_INTO_MSSQL.sql')
+    output_file = os.path.join(current_dir, 'Insert_Into.sql')
     save_to_file(insert_statements, output_file)

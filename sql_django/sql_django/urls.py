@@ -35,4 +35,5 @@ urlpatterns = [
     path("oracle/Transaction/", views.Transactionoracle, name="Transactionoracle"),
     path('mssql/CRUD/create_table_mssql/', views.create_table_mssql, name='create_table_mssql'),
     path('mssql/CRUD/delete_table_mssql/', views.delete_table_mssql, name='delete_table_mssql'),
+    path('mssql/CRUD/add_data_mssql/', views.add_data_mssql, name='add_data_mssql'),
 ]

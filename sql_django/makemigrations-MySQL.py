@@ -9,13 +9,13 @@ def measure_makemigration():
     start_time = time.time()
     process = psutil.Process(os.getpid())
 
-    # Pomiar zużycia CPU przed migracją
+   
     cpu_usage_before = psutil.cpu_percent(interval=1.0)
     memory_usage_before = process.memory_info().rss / (1024 * 1024)
 
     try:
         result = subprocess.run(["python", "manage.py", "makemigrations", "MySQL"], capture_output=True, text=True, check=True)
-        print(result.stdout)  # Wyświetlenie outputu migracji
+        print(result.stdout) 
         if result.stderr:
             print("Błędy:", result.stderr)
     except subprocess.CalledProcessError as e:
@@ -24,7 +24,7 @@ def measure_makemigration():
 
     end_time = time.time()
 
-    # Pomiar CPU i RAM po migracji
+    
     cpu_usage_after = psutil.cpu_percent(interval=1.0)
     memory_usage_after = process.memory_info().rss / (1024 * 1024)
 
