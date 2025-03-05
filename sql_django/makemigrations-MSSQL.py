@@ -4,13 +4,13 @@ import os
 import subprocess
 
 def measure_makemigration():
-    print("Rozpoczynanie Tworzenie migracji ...")
+    print("Rozpoczynanie tworzenia migracji...")
 
     start_time = time.time()
     process = psutil.Process(os.getpid())
 
-    # Poczekaj chwilę na rzeczywisty pomiar CPU
-    cpu_usage_before = psutil.cpu_percent(interval=1.0)
+ 
+    cpu_percent_before = psutil.cpu_percent(interval=1)
     memory_usage_before = process.memory_info().rss / (1024 * 1024)
 
     try:
@@ -24,18 +24,18 @@ def measure_makemigration():
 
     end_time = time.time()
     
-    # Ponowny pomiar CPU
-    cpu_usage_after = psutil.cpu_percent(interval=1.0)
+ 
+    cpu_percent_after = psutil.cpu_percent(interval=1)
     memory_usage_after = process.memory_info().rss / (1024 * 1024)
 
-    execution_time = end_time - start_time
-    cpu_usage = cpu_usage_after - cpu_usage_before
+    execution_time = (end_time - start_time) * 1000  
+    cpu_usage = abs(cpu_percent_after - cpu_percent_before)  
     memory_usage = memory_usage_after - memory_usage_before
 
-    print(f"\nTworzenie migracji zakończona!")
-    print(f"Czas wykonania: {execution_time:.2f} sekund")
-    print(f"Zużycie CPU przez proces: {cpu_usage:.2f}%")
-    print(f"Zużycie RAM przez proces: {memory_usage:.2f} MB")
+    print(f"\nTworzenie migracji zakończone!")
+    print(f"Czas wykonania: {execution_time:.4f} ms")
+    print(f"Zużycie CPU przez proces: {cpu_usage:.4f}%")
+    print(f"Zużycie RAM przez proces: {memory_usage:.4f} MB")
 
 if __name__ == "__main__":
     measure_makemigration()

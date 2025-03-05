@@ -1,5 +1,5 @@
-PS C:\Studia 24_25_pliki\Praca_Magisterska\sql_django> py .\makemigrations-MSSQL.py
-Rozpoczynanie Tworzenie migracji ...
+start makemigrations
+Rozpoczynanie tworzenia migracji...
 Migrations for 'MSSQL':
   MSSQL\migrations\0001_initial.py
     - Create model pracownicy
@@ -21,11 +21,10 @@ stanowisko: (models.W035) db_table 'stanowisko' is used by multiple models: MSSQ
         HINT: You have configured settings.DATABASE_ROUTERS. Verify that MSSQL.stanowisko, MySQL.stanowisko, Oracle.stanowisko are correctly routed to separate databases.
 
 
-Tworzenie migracji zakończona!
-Czas wykonania: 8.72 sekund
-Zużycie CPU przez proces: 36.90%
-Zużycie RAM przez proces: 0.69 MB
-PS C:\Studia 24_25_pliki\Praca_Magisterska\sql_django> py .\makemigrations-MySQL.py
+Tworzenie migracji zakończone!
+Czas wykonania: 1.03 sekund
+Zużycie CPU przez proces: 0.02%
+Zużycie RAM przez proces: 0.68 MB
 Rozpoczynanie tworzenia migracji...
 Migrations for 'MySQL':
   MySQL\migrations\0001_initial.py
@@ -49,10 +48,9 @@ stanowisko: (models.W035) db_table 'stanowisko' is used by multiple models: MSSQ
 
 
 Tworzenie migracji zakończone!
-Czas wykonania: 6.63 sekund
-Zużycie CPU przez proces: 26.10%
-Zużycie RAM przez proces: 0.64 MB
-PS C:\Studia 24_25_pliki\Praca_Magisterska\sql_django> py .\makemigrations-Oracle.py
+Czas wykonania: 0.86 sekund
+Zużycie CPU przez proces: 0.02%
+Zużycie RAM przez proces: 0.77 MB
 Rozpoczynanie tworzenia migracji...
 Migrations for 'Oracle':
   Oracle\migrations\0001_initial.py
@@ -76,10 +74,10 @@ stanowisko: (models.W035) db_table 'stanowisko' is used by multiple models: MSSQ
 
 
 Tworzenie migracji zakończone!
-Czas wykonania: 2.79 sekund
-Zużycie CPU przez proces: 17.20%
-Zużycie RAM przez proces: 0.64 MB
-PS C:\Studia 24_25_pliki\Praca_Magisterska\sql_django> py ./migrations-MSSQL.py
+Czas wykonania: 0.88 sekund
+Zużycie CPU przez proces: 0.03%
+Zużycie RAM przez proces: 0.75 MB
+start migrations
 Rozpoczynanie migracji...
 Operations to perform:
   Apply all migrations: MSSQL, MySQL, Oracle, admin, auth, contenttypes, sessions
@@ -120,10 +118,9 @@ stanowisko: (models.W035) db_table 'stanowisko' is used by multiple models: MSSQ
 
 
 Migracja zakończona!
-Czas wykonania: 6.72 sekund
-Zużycie CPU przez proces: -4.20%
-Zużycie RAM przez proces: 0.69 MB
-PS C:\Studia 24_25_pliki\Praca_Magisterska\sql_django> py ./migrations-MySQL.py
+Czas wykonania: 2.87 sekund
+Zużycie CPU przez proces: 0.02%
+Zużycie RAM przez proces: 0.66 MB
 Rozpoczynanie migracji...
 Operations to perform:
   Apply all migrations: MSSQL, MySQL, Oracle, admin, auth, contenttypes, sessions
@@ -164,10 +161,9 @@ stanowisko: (models.W035) db_table 'stanowisko' is used by multiple models: MSSQ
 
 
 Migracja zakończona!
-Czas wykonania: 6.90 sekund
-Zużycie CPU przez proces: -2.10%
-Zużycie RAM przez proces: 0.62 MB
-PS C:\Studia 24_25_pliki\Praca_Magisterska\sql_django> py ./migrations-Oracle.py
+Czas wykonania: 2.96 sekund
+Zużycie CPU przez proces: 0.00%
+Zużycie RAM przez proces: 0.68 MB
 Rozpoczynanie migracji...
 Operations to perform:
   Apply all migrations: MSSQL, MySQL, Oracle, admin, auth, contenttypes, sessions
@@ -208,7 +204,7 @@ stanowisko: (models.W035) db_table 'stanowisko' is used by multiple models: MSSQ
 
 
 Migracja zakończona!
-Czas wykonania: 6.41 sekund
-Zużycie CPU przez proces: 21.00%
-Zużycie RAM przez proces: 0.63 MB
-PS C:\Studia 24_25_pliki\Praca_Magisterska\sql_django>
+Czas wykonania: 1.81 sekund
+Zużycie CPU przez proces: 0.00%
+Zużycie RAM przez proces: 0.82 MB
+Press any key to continue . . .

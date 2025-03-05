@@ -36,4 +36,7 @@ urlpatterns = [
     path('mssql/CRUD/create_table_mssql/', views.create_table_mssql, name='create_table_mssql'),
     path('mssql/CRUD/delete_table_mssql/', views.delete_table_mssql, name='delete_table_mssql'),
     path('mssql/CRUD/add_data_mssql/', views.add_data_mssql, name='add_data_mssql'),
+    path('mssql/CRUD/delete_data_mssql/', views.delete_data_mssql, name='delete_data_mssql'),
+    path('mssql/CRUD/update_data_mssql/', views.update_data_mssql, name='update_data_mssql'),
+    path('mssql/CRUD/select_data_mssql/', views.select_data_mssql, name='select_data_mssql'),
 ]
