@@ -1,19 +1,3 @@
-"""
-URL configuration for sql_django project.
-
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/5.1/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  path('', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.urls import include, path
-    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
-"""
 from django.contrib import admin
 from django.urls import path
 from sqlapp import views
@@ -39,4 +23,5 @@ urlpatterns = [
     path('mssql/CRUD/delete_data_mssql/', views.delete_data_mssql, name='delete_data_mssql'),
     path('mssql/CRUD/update_data_mssql/', views.update_data_mssql, name='update_data_mssql'),
     path('mssql/CRUD/select_data_mssql/', views.select_data_mssql, name='select_data_mssql'),
+    path("mssql/SQLInjection/SQLInjectionmssql_test/", views.SQLInjectionmssql_test, name="SQLInjectionmssql_test"),
 ]
