@@ -74,7 +74,6 @@ def execute_sql_file_mssql(request, db_alias, sql_file_name, success_message, re
     try:
         start_time = time.time()
         process = psutil.Process(os.getpid())
-        
         process.cpu_percent(interval=None)
         time.sleep(0.5)  
         cpu_percent_before = process.cpu_percent(interval=1)
@@ -82,8 +81,6 @@ def execute_sql_file_mssql(request, db_alias, sql_file_name, success_message, re
 
         with open(sql_file_path, 'r') as file:
             sql = file.read()
-            print(f"Wykonywanie pliku SQL: {sql_file_path}")
-            print(f"SQL zapytanie: {sql}")
         
         sql_commands = sql.split('GO')
         
@@ -91,12 +88,9 @@ def execute_sql_file_mssql(request, db_alias, sql_file_name, success_message, re
             with connections[db_alias].cursor() as cursor:
                 for command in sql_commands:
                     if command.strip():
-                        print(f"Executing command: {command}")
                         cursor.execute(command)
-                connections[db_alias].commit()
-                print("SQL executed successfully")  
+                connections[db_alias].commit() 
         except Exception as e:
-            print(f"Błąd SQL: {str(e)}")
             if "Invalid object name" in str(e):
                 messages.error(request, f"Błąd: Tabela nie istnieje. {str(e)}")
             else:
