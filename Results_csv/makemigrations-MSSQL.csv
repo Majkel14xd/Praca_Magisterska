@@ -1,4 +1,2 @@
-Tworzenie migracji zakończone!
-Czas wykonania: 1112.6037 ms
-Zużycie CPU przez proces: 18.5000%
-Zużycie RAM przez proces: 0.7500 MB
+Czas wykonania (ms);Zużycie CPU (s);Zużycie RAM (MB)
+872.6716;0.0156;0.7773

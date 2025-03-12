@@ -9,3 +9,6 @@ cx-Oracle
 mysqlclient
 notebook
 jupyter
+pandas
+numpy
+matplotlib
