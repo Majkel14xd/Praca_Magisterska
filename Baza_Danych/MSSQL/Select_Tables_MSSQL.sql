@@ -1,9 +1,12 @@
-SELECT s.id, p.imie, p.nazwisko, st.stanowisko, s.data_sprzedazy, pr.nazwa
+SELECT TOP(10)
+    sprzedaz.id AS ID,
+    pracownicy.imie AS Imie,
+    pracownicy.nazwisko AS Nazwisko,
+    stanowisko.stanowisko AS Stanowisko,
+    sprzedaz.data_sprzedazy AS Data_sprzedazy,
+    produkty.nazwa AS Produkt
 FROM
-    sprzedaz s
-    JOIN pracownicy p ON s.id_pracownika = p.id
-    JOIN stanowisko st ON p.id_stanowiska = st.id
-    JOIN produkty pr ON s.id_produktu = pr.id
-ORDER BY s.data_sprzedazy DESC
-OFFSET
-    0 ROWS FETCH NEXT 10 ROWS ONLY;
+    sprzedaz
+    LEFT JOIN pracownicy ON sprzedaz.id_pracownika = pracownicy.id
+    LEFT JOIN stanowisko ON pracownicy.id_stanowiska = stanowisko.id
+    LEFT JOIN produkty ON sprzedaz.id_produktu = produkty.id;
