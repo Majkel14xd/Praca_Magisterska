@@ -183,7 +183,7 @@ def create_table_mssql(request):
                     );
                                     """)
                 
-    result, execution_time, avg_cpu_usage, memory_usage = measure_resources(create_table, "create_tables_mssql")
+    result, execution_time, avg_cpu_usage, memory_usage = measure_resources(create_table, "create_table_mssql")
     messages.success(request, mark_safe(
         f"Tabele zostały utworzone w bazie danych MSSQL.<br>"
         f"Czas wykonania: {execution_time:.3f} ms.<br>"
