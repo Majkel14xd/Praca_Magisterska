@@ -1,5 +1,6 @@
 import random
 import os
+import csv
 from faker import Faker
 
 fake = Faker()
@@ -37,42 +38,29 @@ def generate_data():
     
     return data
 
-def generate_insert_statements(db_type, data):
-    insert_statements = []
-    
-    if db_type == "MSSQL":
-        use_db = "USE [djangosql];\n"
-        separator = "\nGO\n"
-    else:
-        use_db = ""
-        separator = ""
+def save_to_csv(data):
+    script_dir = os.path.dirname(__file__)  # Pobierz ścieżkę folderu skryptu
 
-    for nazwa, cena, opis in data["produkty"]:
-        insert_statements.append(f"{use_db}INSERT INTO produkty (nazwa, cena, opis) VALUES ('{nazwa}', {cena}, '{opis}');{separator}")
+    with open(os.path.join(script_dir, 'dane_produkty.csv'), mode='w', newline='', encoding='utf-8') as file:
+        writer = csv.writer(file)
+        writer.writerow(['nazwa', 'cena', 'opis'])
+        writer.writerows(data["produkty"])
 
-    for stanowisko, opis in data["stanowisko"]:
-        insert_statements.append(f"{use_db}INSERT INTO stanowisko (stanowisko, opis) VALUES ('{stanowisko}', '{opis}');{separator}")
+    with open(os.path.join(script_dir, 'dane_stanowisko.csv'), mode='w', newline='', encoding='utf-8') as file:
+        writer = csv.writer(file)
+        writer.writerow(['stanowisko', 'opis'])
+        writer.writerows(data["stanowisko"])
 
-    for imie, nazwisko, id_stanowiska in data["pracownicy"]:
-        insert_statements.append(f"{use_db}INSERT INTO pracownicy (imie, nazwisko, id_stanowiska) VALUES ('{imie}', '{nazwisko}', {id_stanowiska});{separator}")
+    with open(os.path.join(script_dir, 'dane_pracownicy.csv'), mode='w', newline='', encoding='utf-8') as file:
+        writer = csv.writer(file)
+        writer.writerow(['imie', 'nazwisko', 'id_stanowiska'])
+        writer.writerows(data["pracownicy"])
 
-    for id_pracownika, id_produktu, data_sprzedazy in data["sprzedaz"]:
-        insert_statements.append(f"{use_db}INSERT INTO sprzedaz (id_pracownika, id_produktu, data_sprzedazy) VALUES ({id_pracownika}, {id_produktu}, '{data_sprzedazy}');{separator}")
-    
-    return insert_statements
-
-def save_to_file(statements, filename):
-    directory = os.path.dirname(filename)
-    if directory:
-        os.makedirs(directory, exist_ok=True)
-    with open(filename, 'w', encoding='utf-8') as f:
-        for statement in statements:
-            f.write(statement + '\n')
+    with open(os.path.join(script_dir, 'dane_sprzedaz.csv'), mode='w', newline='', encoding='utf-8') as file:
+        writer = csv.writer(file)
+        writer.writerow(['id_pracownika', 'id_produktu', 'data_sprzedazy'])
+        writer.writerows(data["sprzedaz"])
 
 if __name__ == "__main__":
     data = generate_data()
-    for db in ["MSSQL", "MySQL", "Oracle"]:
-        insert_statements = generate_insert_statements(db, data)
-        output_file = f"Insert_Into_{db}.sql"
-        save_to_file(insert_statements, output_file)
-        print(f"Plik {output_file} został wygenerowany.")
+    save_to_csv(data)
