@@ -24,4 +24,9 @@ urlpatterns = [
     path('mssql/CRUD/update_data_mssql/', views.update_data_mssql, name='update_data_mssql'),
     path('mssql/CRUD/select_data_mssql/', views.select_data_mssql, name='select_data_mssql'),
     path("mssql/SQLInjection/SQLInjectionmssql_test/", views.SQLInjectionmssql_test, name="SQLInjectionmssql_test"),
+    path("mssql/Transaction/transaction_atomic_mssql", views.transaction_atomic_mssql, name="transaction_atomic_mssql"),
+    path("mssql/Transaction/transaction_autocommit_mssql", views.transaction_autocommit_mssql, name="transaction_autocommit_mssql"),
+    path("mssql/Transaction/transaction_commit_rollback_mssql", views.transaction_commit_rollback_mssql, name="transaction_commit_rollback_mssql"),
+    path("mssql/Transaction/transaction_savepoint_mssql", views.transaction_savepoint_mssql, name="transaction_savepoint_mssql"),
+
 ]

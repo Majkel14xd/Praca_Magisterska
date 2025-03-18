@@ -3,6 +3,9 @@ from django.contrib import messages
 from django.utils.safestring import mark_safe
 from django.db import connections
 from MSSQL.models import Stanowisko as StanowiskoMSSQL, Pracownik as PracownikMSSQL, Produkt as ProduktMSSQL, Sprzedaz as SprzedazMSSQL
+from MySQL.models import Stanowisko as StanowiskoMySQL, Pracownik as PracownikMySQL, Produkt as ProduktMySQL, Sprzedaz as SprzedazMySQL
+from Oracle.models import Stanowisko as StanowiskoOracle, Pracownik as PracownikOracle, Produkt as ProduktOracle, Sprzedaz as SprzedazOracle
+from django.db import transaction
 import time
 import psutil
 import os
@@ -150,7 +153,6 @@ def select_data_mssql(request):
 def create_table_mssql(request):
     def create_table():
             with connections['mssql'].cursor() as cursor:
-            # Usuwanie kluczy obcych
                 cursor.execute("""
                     CREATE TABLE produkty (
                         id INT IDENTITY (1, 1) PRIMARY KEY,
@@ -311,3 +313,116 @@ def SQLInjectionmssql_test(request):
             messages.error(request, f"Błąd SQL Injection: {str(e)}")
 
     return redirect('SQLInjectionmssql')
+
+# 1. Transakcja z użyciem `transaction.atomic`
+def transaction_atomic_mssql(request):
+    def perform_transaction():
+        try:
+            with transaction.atomic():
+                ProduktMSSQL.objects.create(nazwa="Produkt Atomic", cena=100.00, opis="Opis Atomic")
+                ProduktMSSQL.objects.filter(nazwa="Produkt Atomic").update(cena=150.00)
+        except Exception as e:
+            messages.error(request, f"Wystąpił błąd podczas transakcji: {str(e)}")
+            raise
+    result, execution_time, cpu_usage, memory_usage = measure_resources(perform_transaction, "transaction_atomic_mssql")
+    messages.success(request, mark_safe(
+        f"Transakcja Atomic MSSQL zakończona.<br>"
+        f"Czas wykonania: {execution_time:.3f} ms.<br>"
+        f"Średnie zużycie CPU: {cpu_usage:.4f} %<br>"
+        f"Maksymalne zużycie RAM: {memory_usage:.4f} MB"
+    ))
+    return redirect('Transactionmssql')
+
+# 2. Transakcja z użyciem `transaction.set_autocommit`
+def transaction_autocommit_mssql(request):
+    def perform_transaction():
+        try:
+            # Wyłączenie automatycznego zatwierdzania transakcji
+            transaction.set_autocommit(False, using='mssql')
+
+            # Operacje w ramach transakcji
+            ProduktMSSQL.objects.create(nazwa="Produkt Autocommit", cena=200.00, opis="Opis Autocommit")
+            ProduktMSSQL.objects.filter(nazwa="Produkt Autocommit").update(cena=250.00)
+
+            # Ręczne zatwierdzenie transakcji
+            transaction.commit(using='mssql')
+        except Exception as e:
+            # Wycofanie transakcji w przypadku błędu
+            transaction.rollback(using='mssql')
+            raise e
+        finally:
+            # Przywrócenie automatycznego zatwierdzania transakcji
+            transaction.set_autocommit(True, using='mssql')
+
+    # Wywołanie funkcji `measure_resources` i zwrócenie odpowiedzi
+    try:
+        result, execution_time, cpu_usage, memory_usage = measure_resources(perform_transaction, "transaction_autocommit_mssql")
+        messages.success(request, mark_safe(
+            f"Transakcja Autocommit MSSQL zakończona.<br>"
+            f"Czas wykonania: {execution_time:.3f} ms.<br>"
+            f"Średnie zużycie CPU: {cpu_usage:.4f} %<br>"
+            f"Maksymalne zużycie RAM: {memory_usage:.4f} MB"
+        ))
+    except Exception as e:
+        messages.error(request, f"Wystąpił błąd podczas transakcji: {str(e)}")
+        return redirect('Transactionmssql')
+
+    return redirect('Transactionmssql')
+
+# 3. Transakcja z użyciem `transaction.commit` i `transaction.rollback`
+def transaction_commit_rollback_mssql(request):
+    def perform_transaction():
+        try:
+            # Wyłączenie automatycznego zatwierdzania transakcji
+            transaction.set_autocommit(False, using='mssql')
+
+            # Operacje w ramach transakcji
+            ProduktMSSQL.objects.create(nazwa="Produkt Commit", cena=300.00, opis="Opis Commit")
+            ProduktMSSQL.objects.filter(nazwa="Produkt Commit").update(cena=350.00)
+
+            # Ręczne zatwierdzenie transakcji
+            transaction.commit(using='mssql')
+        except Exception as e:
+            # Wycofanie transakcji w przypadku błędu
+            transaction.rollback(using='mssql')
+            raise e
+        finally:
+            # Przywrócenie automatycznego zatwierdzania transakcji
+            transaction.set_autocommit(True, using='mssql')
+
+    # Wywołanie funkcji `measure_resources` i zwrócenie odpowiedzi
+    try:
+        result, execution_time, cpu_usage, memory_usage = measure_resources(perform_transaction, "transaction_commit_rollback_mssql")
+        messages.success(request, mark_safe(
+            f"Transakcja Commit/Rollback MSSQL zakończona.<br>"
+            f"Czas wykonania: {execution_time:.3f} ms.<br>"
+            f"Średnie zużycie CPU: {cpu_usage:.4f} %<br>"
+            f"Maksymalne zużycie RAM: {memory_usage:.4f} MB"
+        ))
+    except Exception as e:
+        messages.error(request, f"Wystąpił błąd podczas transakcji: {str(e)}")
+        return redirect('Transactionmssql')
+
+    return redirect('Transactionmssql')
+
+
+# 4. Transakcja z użyciem `transaction.savepoint`
+def transaction_savepoint_mssql(request):
+    def perform_transaction():
+        with transaction.atomic():
+            savepoint = transaction.savepoint()
+            try:
+                ProduktMSSQL.objects.create(nazwa="Produkt Savepoint", cena=400.00, opis="Opis Savepoint")
+                ProduktMSSQL.objects.filter(nazwa="Produkt Savepoint").update(cena=450.00)
+                transaction.savepoint_commit(savepoint)
+            except Exception:
+                transaction.savepoint_rollback(savepoint)
+
+    result, execution_time, cpu_usage, memory_usage = measure_resources(perform_transaction, "transaction_savepoint_mssql")
+    messages.success(request, mark_safe(
+        f"Transakcja Savepoint MSSQL zakończona.<br>"
+        f"Czas wykonania: {execution_time:.3f} ms.<br>"
+        f"Średnie zużycie CPU: {cpu_usage:.4f} %<br>"
+        f"Maksymalne zużycie RAM: {memory_usage:.4f} MB"
+    ))
+    return redirect('Transactionmssql')
