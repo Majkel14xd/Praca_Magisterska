@@ -58,11 +58,9 @@ def measure_resources(func, operation_name, *args, **kwargs):
     start_time = time.time()
     process = psutil.Process(os.getpid())
 
-    # Początkowe zużycie pamięci i CPU
     memory_usage_before = process.memory_full_info().uss / (1024 * 1024)  # MB
     cpu_percent_before = psutil.cpu_percent(interval=None)
 
-    # Monitorowanie pamięci w tle
     memory_usage_data = []
     def memory_monitor():
         while getattr(memory_monitor, "do_monitor", True):
@@ -73,24 +71,19 @@ def measure_resources(func, operation_name, *args, **kwargs):
     memory_thread = threading.Thread(target=memory_monitor)
     memory_thread.start()
 
-    # Wykonanie funkcji
     result = func(*args, **kwargs)
 
-    # Zakończenie monitorowania pamięci
     memory_monitor.do_monitor = False
     memory_thread.join()
 
-    # Końcowe zużycie pamięci i CPU
-    memory_usage_after = process.memory_full_info().uss / (1024 * 1024)  # MB
+    memory_usage_after = process.memory_full_info().uss / (1024 * 1024)  
     cpu_percent_after = psutil.cpu_percent(interval=None)
     end_time = time.time()
 
-    # Obliczenia
     execution_time = (end_time - start_time) * 1000  # ms
     memory_usage = max(memory_usage_data) - memory_usage_before if memory_usage_data else 0.0  # Maksymalne zużycie
     avg_cpu_usage = (cpu_percent_before + cpu_percent_after) / 2  # Średnie zużycie CPU
 
-    # Zapis wyników do pliku CSV
     base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'Results_csv'))
     os.makedirs(base_dir, exist_ok=True)
     csv_path = os.path.join(base_dir, f"{operation_name}.csv")
@@ -229,10 +222,8 @@ def delete_table_mssql(request):
 
 def add_data_mssql(request):
     def add_data():
-        # Ścieżka do folderu z plikami CSV
         base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'Baza_Danych'))
 
-        # Wczytywanie danych z pliku dane_produkty.csv
         produkty_csv = os.path.join(base_dir, 'dane_produkty.csv')
         with open(produkty_csv, mode='r', encoding='utf-8') as file:
             reader = csv.DictReader(file)
@@ -243,7 +234,7 @@ def add_data_mssql(request):
                     opis=row['opis']
                 )
 
-        # Wczytywanie danych z pliku dane_stanowisko.csv
+       
         stanowisko_csv = os.path.join(base_dir, 'dane_stanowisko.csv')
         with open(stanowisko_csv, mode='r', encoding='utf-8') as file:
             reader = csv.DictReader(file)
@@ -253,13 +244,11 @@ def add_data_mssql(request):
                     opis=row['opis']
                 )
 
-        # Wczytywanie danych z pliku dane_pracownicy.csv
         pracownicy_csv = os.path.join(base_dir, 'dane_pracownicy.csv')
         with open(pracownicy_csv, mode='r', encoding='utf-8') as file:
             reader = csv.DictReader(file)
             for row in reader:
                 try:
-                    # Pobierz stanowisko na podstawie id_stanowiska
                     stanowisko = StanowiskoMSSQL.objects.get(id=row['id_stanowiska'])
                     PracownikMSSQL.objects.create(
                         imie=row['imie'],
@@ -269,7 +258,6 @@ def add_data_mssql(request):
                 except StanowiskoMSSQL.DoesNotExist:
                     print(f"Stanowisko o id {row['id_stanowiska']} nie istnieje. Pomijam ten rekord.")
 
-        # Wczytywanie danych z pliku dane_sprzedaz.csv
         sprzedaz_csv = os.path.join(base_dir, 'dane_sprzedaz.csv')
         with open(sprzedaz_csv, mode='r', encoding='utf-8') as file:
             reader = csv.DictReader(file)
@@ -314,7 +302,7 @@ def SQLInjectionmssql_test(request):
 
     return redirect('SQLInjectionmssql')
 
-# 1. Transakcja z użyciem `transaction.atomic`
+
 def transaction_atomic_mssql(request):
     def perform_transaction():
         try:
@@ -333,28 +321,21 @@ def transaction_atomic_mssql(request):
     ))
     return redirect('Transactionmssql')
 
-# 2. Transakcja z użyciem `transaction.set_autocommit`
 def transaction_autocommit_mssql(request):
     def perform_transaction():
         try:
-            # Wyłączenie automatycznego zatwierdzania transakcji
             transaction.set_autocommit(False, using='mssql')
 
-            # Operacje w ramach transakcji
             ProduktMSSQL.objects.create(nazwa="Produkt Autocommit", cena=200.00, opis="Opis Autocommit")
             ProduktMSSQL.objects.filter(nazwa="Produkt Autocommit").update(cena=250.00)
 
-            # Ręczne zatwierdzenie transakcji
             transaction.commit(using='mssql')
         except Exception as e:
-            # Wycofanie transakcji w przypadku błędu
             transaction.rollback(using='mssql')
             raise e
         finally:
-            # Przywrócenie automatycznego zatwierdzania transakcji
             transaction.set_autocommit(True, using='mssql')
 
-    # Wywołanie funkcji `measure_resources` i zwrócenie odpowiedzi
     try:
         result, execution_time, cpu_usage, memory_usage = measure_resources(perform_transaction, "transaction_autocommit_mssql")
         messages.success(request, mark_safe(
@@ -369,28 +350,21 @@ def transaction_autocommit_mssql(request):
 
     return redirect('Transactionmssql')
 
-# 3. Transakcja z użyciem `transaction.commit` i `transaction.rollback`
 def transaction_commit_rollback_mssql(request):
     def perform_transaction():
         try:
-            # Wyłączenie automatycznego zatwierdzania transakcji
             transaction.set_autocommit(False, using='mssql')
 
-            # Operacje w ramach transakcji
             ProduktMSSQL.objects.create(nazwa="Produkt Commit", cena=300.00, opis="Opis Commit")
             ProduktMSSQL.objects.filter(nazwa="Produkt Commit").update(cena=350.00)
 
-            # Ręczne zatwierdzenie transakcji
             transaction.commit(using='mssql')
         except Exception as e:
-            # Wycofanie transakcji w przypadku błędu
             transaction.rollback(using='mssql')
             raise e
         finally:
-            # Przywrócenie automatycznego zatwierdzania transakcji
             transaction.set_autocommit(True, using='mssql')
 
-    # Wywołanie funkcji `measure_resources` i zwrócenie odpowiedzi
     try:
         result, execution_time, cpu_usage, memory_usage = measure_resources(perform_transaction, "transaction_commit_rollback_mssql")
         messages.success(request, mark_safe(
@@ -406,7 +380,6 @@ def transaction_commit_rollback_mssql(request):
     return redirect('Transactionmssql')
 
 
-# 4. Transakcja z użyciem `transaction.savepoint`
 def transaction_savepoint_mssql(request):
     def perform_transaction():
         with transaction.atomic():
