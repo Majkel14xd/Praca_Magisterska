@@ -11,7 +11,10 @@ import psutil
 import os
 import csv
 import threading
-
+from django.db.models import Count, Sum
+from django.http import JsonResponse
+from faker import Faker
+import random
 def index(request):
     return render(request, "index.html")
 
@@ -399,3 +402,53 @@ def transaction_savepoint_mssql(request):
         f"Maksymalne zużycie RAM: {memory_usage:.4f} MB"
     ))
     return redirect('Transactionmssql')
+
+
+def database_scalability_test_mssql(request):
+    operation = request.GET.get("operation")
+    
+    if operation == "insert":
+        num_records = int(request.GET.get("num", 1000))
+        produkty = list(ProduktMSSQL.objects.all().values_list('id', flat=True))
+        pracownicy = list(PracownikMSSQL.objects.all().values_list('id', flat=True))
+
+        if not produkty or not pracownicy:
+            return JsonResponse({"error": "Najpierw dodaj produkty i pracowników"}, status=400)
+
+        def insert_data():
+            sprzedaz_bulk = [
+                SprzedazMSSQL(
+                    id_pracownika_id=random.choice(pracownicy),
+                    id_produktu_id=random.choice(produkty),
+                    data_sprzedazy=Faker.date_time_this_decade()
+                )
+                for _ in range(num_records)
+            ]
+            SprzedazMSSQL.objects.bulk_create(sprzedaz_bulk)
+
+        insert_data()
+
+        return JsonResponse({
+            "message": f"Dodano {num_records} rekordów sprzedaży"
+        })
+
+    elif operation == "query":
+        def fetch_summary():
+            return (
+                SprzedazMSSQL.objects
+                .values('id_pracownika__imie', 'id_pracownika__nazwisko')
+                .annotate(
+                    total_sales=Count('id'),
+                    total_revenue=Sum('id_produktu__cena')
+                )
+                .order_by('-total_sales')[:1000]  
+            )
+
+        result = fetch_summary()
+
+        return JsonResponse({
+            "data": list(result)
+        })
+
+    else:
+        return JsonResponse({"error": "Nieznana operacja. Użyj 'operation=insert' lub 'operation=query'."}, status=400)

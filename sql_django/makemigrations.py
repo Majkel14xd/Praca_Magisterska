@@ -37,12 +37,10 @@ def measure_resources(database):
 
     start_time = time.time()
 
-    # Początkowe zużycie pamięci (MB)
     process = psutil.Process(os.getpid())
     memory_usage_before = process.memory_full_info().uss / (1024 * 1024)  # MB
     cpu_percent_before = psutil.cpu_percent(interval=None)
 
-    # Uruchomienie monitorowania pamięci w tle
     memory_usage_data = []
     def memory_monitor():
         while getattr(monitor_memory_usage, "do_monitor", True):
@@ -53,14 +51,11 @@ def measure_resources(database):
     memory_thread = threading.Thread(target=memory_monitor)
     memory_thread.start()
 
-    # Uruchomienie migracji
     run_makemigrations(database)
 
-    # Zakończenie monitorowania pamięci
     monitor_memory_usage.do_monitor = False
     memory_thread.join()
 
-    # Końcowe zużycie CPU i pamięci (MB)
     memory_usage_after = process.memory_full_info().uss / (1024 * 1024)  # MB
     cpu_percent_after = psutil.cpu_percent(interval=None)
     end_time = time.time()

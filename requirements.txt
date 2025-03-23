@@ -12,3 +12,4 @@ jupyter
 pandas
 numpy
 matplotlib
+locust
