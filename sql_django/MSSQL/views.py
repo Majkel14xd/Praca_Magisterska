@@ -14,6 +14,8 @@ from django.http import JsonResponse
 from faker import Faker 
 import random
 
+fake = Faker()
+
 def measure_resources(func, operation_name, *args, **kwargs):
     start_time = time.time()
     process = psutil.Process(os.getpid())
@@ -267,8 +269,8 @@ def transaction_atomic_mssql(request):
     def perform_transaction():
         try:
             with transaction.atomic():
-                Produkt.objects.create(nazwa="Produkt Atomic", cena=100.00, opis="Opis Atomic")
-                Produkt.objects.filter(nazwa="Produkt Atomic").update(cena=150.00)
+                Produkt.objects.create(nazwa="Produkt1", cena=100.00, opis="Opis")
+                Produkt.objects.filter(nazwa="Produkt1").update(cena=150.00)
         except Exception as e:
             messages.error(request, f"Wystąpił błąd podczas transakcji: {str(e)}")
             raise
@@ -286,8 +288,8 @@ def transaction_autocommit_mssql(request):
         try:
             transaction.set_autocommit(False, using='mssql')
 
-            Produkt.objects.create(nazwa="Produkt Autocommit", cena=200.00, opis="Opis Autocommit")
-            Produkt.objects.filter(nazwa="Produkt Autocommit").update(cena=250.00)
+            Produkt.objects.create(nazwa="Produkt2", cena=200.00, opis="Opis")
+            Produkt.objects.filter(nazwa="Produkt2").update(cena=250.00)
 
             transaction.commit(using='mssql')
         except Exception as e:
@@ -315,8 +317,8 @@ def transaction_commit_rollback_mssql(request):
         try:
             transaction.set_autocommit(False, using='mssql')
 
-            Produkt.objects.create(nazwa="Produkt Commit", cena=300.00, opis="Opis Commit")
-            Produkt.objects.filter(nazwa="Produkt Commit").update(cena=350.00)
+            Produkt.objects.create(nazwa="Produkt3", cena=300.00, opis="Opis")
+            Produkt.objects.filter(nazwa="Produkt3").update(cena=350.00)
 
             transaction.commit(using='mssql')
         except Exception as e:
@@ -345,8 +347,8 @@ def transaction_savepoint_mssql(request):
         with transaction.atomic():
             savepoint = transaction.savepoint()
             try:
-                Produkt.objects.create(nazwa="Produkt Savepoint", cena=400.00, opis="Opis Savepoint")
-                Produkt.objects.filter(nazwa="Produkt Savepoint").update(cena=450.00)
+                Produkt.objects.create(nazwa="Produkt4", cena=400.00, opis="Opis")
+                Produkt.objects.filter(nazwa="Produkt4").update(cena=450.00)
                 transaction.savepoint_commit(savepoint)
             except Exception:
                 transaction.savepoint_rollback(savepoint)
@@ -377,7 +379,7 @@ def database_scalability_test_mssql(request):
                 Sprzedaz(
                     id_pracownika_id=random.choice(pracownicy),
                     id_produktu_id=random.choice(produkty),
-                    data_sprzedazy=Faker.date_time_this_decade()
+                    data_sprzedazy=fake.date_time_this_decade()
                 )
                 for _ in range(num_records)
             ]

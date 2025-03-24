@@ -31,6 +31,6 @@ urlpatterns = [
     path("mssql/Transaction/transaction_autocommit_mssql", mssql_views.transaction_autocommit_mssql, name="transaction_autocommit_mssql"),
     path("mssql/Transaction/transaction_commit_rollback_mssql", mssql_views.transaction_commit_rollback_mssql, name="transaction_commit_rollback_mssql"),
     path("mssql/Transaction/transaction_savepoint_mssql", mssql_views.transaction_savepoint_mssql, name="transaction_savepoint_mssql"),
-    path('api/scalability_test_msssql/', mssql_views.database_scalability_test_mssql, name="database_scalability_test_msssql"),
+    path('api/database_scalability_test_mssql/', mssql_views.database_scalability_test_mssql, name="database_scalability_test_mssql"),
 
 ]

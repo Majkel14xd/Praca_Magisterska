@@ -1,0 +1,79 @@
+from django.test import TransactionTestCase
+from .models import Produkt
+from django.db import transaction
+
+
+class TransactionMSSQLTestCase(TransactionTestCase):
+    databases = {'default','mssql'}
+    def setUp(self):
+        Produkt.objects.create(nazwa='Produkt1', cena=100.00, opis="Produkt1")
+        Produkt.objects.create(nazwa='Produkt2', cena=200.00, opis="Produkt2")
+
+    def test_atomic_transaction_mssql(self):
+        self.assertEqual(Produkt.objects.count(), 2)
+        self.assertFalse(Produkt.objects.filter(nazwa="Produkt Atomic").exists())
+
+        with transaction.atomic():
+            Produkt.objects.create(nazwa="Produkt3", cena=100.00, opis="Opis Atomic")
+            Produkt.objects.filter(nazwa="Produkt3").update(cena=150.00)
+
+        self.assertEqual(Produkt.objects.count(), 3)
+
+        produkt = Produkt.objects.get(nazwa="Produkt3")
+        self.assertEqual(produkt.cena, 150.00)
+
+    def test_transaction_commit_rollback_mssql(self):
+        try:
+            transaction.set_autocommit(False, using='mssql')
+            Produkt.objects.create(nazwa="Produkt3", cena=300.00, opis="Opis")
+            Produkt.objects.filter(nazwa="Produkt3").update(cena=350.00)
+            transaction.commit(using='mssql')
+            produkt = Produkt.objects.get(nazwa="Produkt3")
+            self.assertEqual(produkt.cena, 350.00)
+            self.assertEqual(Produkt.objects.count(), 3)
+
+        except Exception as e:
+            transaction.rollback(using='mssql')
+            self.assertEqual(Produkt.objects.count(), 2)
+            raise e  
+
+        finally:
+            transaction.set_autocommit(True, using='mssql')
+            self.assertEqual(Produkt.objects.count(), 3)
+
+    def test_transaction_savepoint_mssql(self):
+        with transaction.atomic():
+            savepoint = transaction.savepoint()
+            try:
+                Produkt.objects.create(nazwa="Produkt4", cena=400.00, opis="Opis")
+                Produkt.objects.filter(nazwa="Produkt4").update(cena=450.00)
+
+                transaction.savepoint_commit(savepoint)
+
+                self.assertEqual(Produkt.objects.count(), 4)
+                self.assertEqual(Produkt.objects.get(nazwa="Produkt4").cena, 450.00)
+
+            except Exception:
+                if savepoint:
+                    transaction.savepoint_rollback(savepoint)
+
+                self.assertEqual(Produkt.objects.count(), 3)
+                raise
+
+    def test_transaction_autocommit_mssql(self):
+            try:
+                transaction.set_autocommit(False, using='mssql')
+
+                Produkt.objects.create(nazwa="Produkt2", cena=200.00, opis="Opis")
+                Produkt.objects.filter(nazwa="Produkt2").update(cena=250.00)
+
+                transaction.commit(using='mssql')
+                self.assertEqual(Produkt.objects.count(), 3)
+                self.assertEqual(Produkt.objects.get(nazwa="Produkt2").cena, 250.00)
+            except Exception as e:
+                transaction.rollback(using='mssql')
+                self.assertEqual(Produkt.objects.count(), 3)
+                raise e
+            finally:
+                transaction.set_autocommit(True, using='mssql')
+                self.assertEqual(Produkt.objects.count(), 3)
