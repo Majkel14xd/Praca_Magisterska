@@ -12,26 +12,25 @@
       <h1>Tranzakcje MSSQL</h1>
       <div class="section" id="section1">
         <a href="transaction_atomic_mssql"
-          >Transakcja z użyciem `transaction.atomic</a
+          >Transakcja z użyciem transaction.atomic</a
         >
       </div>
       <div class="section" id="section2">
         <a href="transaction_autocommit_mssql">
-          Transakcja z użyciem `transaction.set_autocommit`</a
+          Transakcja z użyciem transaction.set_autocommit</a
         >
       </div>
       <div class="section" id="section3">
         <a href="transaction_commit_rollback_mssql"
-          >Transakcja z użyciem `transaction.commit` i `transaction.rollback`</a
+          >Transakcja z użyciem transaction.commit i transaction.rollback</a
         >
       </div>
       <div class="section" id="section4">
         <a href="transaction_savepoint_mssql"
-          >Transakcja z użyciem `transaction.savepoint`</a
+          >Transakcja z użyciem transaction.savepoint</a
         >
       </div>
-    </div>
-     {% if messages %}
+      {% if messages %}
       <div class="section" id="section8">
         {% for message in messages %}
         <p>{{ message|safe }}</p>
