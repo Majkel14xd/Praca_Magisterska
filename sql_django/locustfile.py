@@ -49,7 +49,7 @@ class DatabaseTestUser(HttpUser):
         files_to_delete = [
             "database_scalability_test_mssql.csv",
             "database_scalability_test_mysql.csv",
-            "database_scalability_test_oracle.csv",
+            "database_size_before_oracle.csv",
             "database_size_before_mssql.csv",
             "database_size_before_mysql.csv",
             "database_size_before_oracle.csv",
@@ -77,15 +77,17 @@ class DatabaseTestUser(HttpUser):
         try:
             with connections['mssql'].cursor() as cursor:
                 cursor.execute(query_mssql)
-                if cursor.nextset():
-                    result = cursor.fetchone()
-                    if result:
-                        data_size_kb = result[1]  
-                        data_size_mb = float(data_size_kb.split()[0]) / 1024 
-                        print(f"Rozmiar danych (data): {data_size_mb:.4f} MB")
+                
+                if cursor.nextset() and cursor.nextset():
+                    detailed_info = cursor.fetchone()
+                    if detailed_info and len(detailed_info) > 1:
+                        data_size_kb = detailed_info[1] 
+                        data_size_mb = float(data_size_kb.split()[0]) / 1024
+                        print(f"Rozmiar danych bazy oracle : {data_size_mb:.4f} MB")
                         return data_size_mb
-                    print("Nie znaleziono danych ")
-                    return 0
+                
+                print("Nie znaleziono danych")
+                return 0
         except Exception as e:
             print(f"Błąd podczas pomiaru rozmiaru danych: {e}")
             return 0
@@ -109,8 +111,8 @@ class DatabaseTestUser(HttpUser):
                 cursor.execute(query_mysql)
                 result = cursor.fetchone()
                 if result:
-                        data_size_mb= result[0]  
-                        print(f"Rozmiar danych (data): {data_size_mb:.4f} MB")
+                        data_size_mb= result[1]  
+                        print(f"Rozmiar danych bazy mysql: {data_size_mb:.4f} MB")
                         return data_size_mb
                 print("Nie znaleziono danych")
                 return 0
@@ -121,21 +123,22 @@ class DatabaseTestUser(HttpUser):
     def get_database_size_oracle(self):
         query_oracle = """
         SELECT owner AS SchemaName, 
-        ROUND(SUM(bytes) / 1024 / 1024, 2) AS SizeMB 
+            ROUND(SUM(bytes) / 1024 / 1024, 2) AS SizeMB 
         FROM dba_segments 
         WHERE owner = 'C##ADMIN'
-        GROUP BY owner;
+        GROUP BY owner
         """
         try:
             with connections['oracle'].cursor() as cursor:
                 cursor.execute(query_oracle)
                 result = cursor.fetchone()
                 if result:
-                        data_size_mb = result[0] 
-                        print(f"Rozmiar danych bazydanc: {data_size_mb:.4f} MB")
-                        return data_size_mb
-                print("Nie znaleziono danych ")
-                return 0
+                    data_size_mb = result[1] 
+                    print(f"Rozmiar danych bazy mysql: {data_size_mb:.4f} MB") 
+                    return data_size_mb
+                else:
+                    print("Nie znaleziono danych")
+                    return 0
         except Exception as e:
             print(f"Błąd podczas pomiaru rozmiaru danych: {e}")
             return 0
@@ -203,11 +206,10 @@ class DatabaseTestUser(HttpUser):
     def database_scalability_test_mssql(self):
         size_before = self.get_database_size_mssql()
         print(f"Rozmiar bazy danych przed testem: {size_before:.4f} MB")
-        num_records = random.choice([100, 500, 1000])
         self.database_scalability_test_mssql_measure_resources(
             self.client.get,
             "database_scalability_test_mssql",
-            f"/api/database_scalability_test_mssql/?operation=insert&num={num_records}"
+            f"/api/database_scalability_test_mssql/?operation=insert&num=10000"
         )
         self.database_scalability_test_mssql_measure_resources(
             self.client.get,
