@@ -32,7 +32,7 @@ def measure_resources(database):
     print(f"\nRozpoczynanie pomiaru zasobów i tworzenia migracji dla {database}...")
 
     base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'Results_csv'))
-    os.makedirs(base_dir, exist_ok=True)  # Upewnij się, że folder istnieje
+    os.makedirs(base_dir, exist_ok=True) 
     txt_path = os.path.join(base_dir, f'makemigrations-{database}.csv')
 
     start_time = time.time()
@@ -60,8 +60,8 @@ def measure_resources(database):
     cpu_percent_after = psutil.cpu_percent(interval=None)
     end_time = time.time()
 
-    # Obliczenia
-    execution_time = (end_time - start_time) * 1000  # ms
+
+    execution_time = (end_time - start_time) * 1000 
     memory_usage = max(memory_usage_data) - memory_usage_before if memory_usage_data else 0.0  # Maksymalne zużycie
     avg_cpu_usage = (cpu_percent_before + cpu_percent_after) / 2  # Średnie zużycie CPU
 
