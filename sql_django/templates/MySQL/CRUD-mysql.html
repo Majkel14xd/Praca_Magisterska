@@ -8,7 +8,34 @@
     <link rel="stylesheet" type="text/css" href=" {% static 'style.css' %} " />
   </head>
   <body>
-    <div id="content"><h1>Zapytania i operacje CRUD MySQL</h1></div>
+    <div id="content">
+      <h1>Zapytania i operacje CRUD MySQL</h1>
+      <div class="section" id="section1">
+        <a href="create_table_mysql">Dodaj tabele</a>
+      </div>
+      <div class="section" id="section2">
+        <a href="delete_table_mysql">Usun tabele</a>
+      </div>
+      <div class="section" id="section3">
+        <a href="add_data_mysql">Dodaj dane do tabeli</a>
+      </div>
+      <div class="section" id="section4">
+        <a href="delete_data_mysql">Usun dane z tabeli</a>
+      </div>
+      <div class="section" id="section5">
+        <a href="select_data_mysql">Odczytaj dane</a>
+      </div>
+      <div class="section" id="section6">
+        <a href="update_data_mysql">Zaktualizuj dane do tabeli</a>
+      </div>
+      {% if messages %}
+      <div class="section" id="section8">
+        {% for message in messages %}
+        <p>{{ message|safe }}</p>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
     <div id="wybor"></div>
     <div id="footer">Copyright Michał Lidwa 2025</div>
   </body>

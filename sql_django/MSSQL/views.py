@@ -3,7 +3,7 @@ from django.contrib import messages
 from django.utils.safestring import mark_safe
 from django.db import connections
 from .models import *
-from django.db import transaction
+from django.db import transaction,IntegrityError
 import time
 import psutil
 import os
@@ -271,9 +271,13 @@ def transaction_atomic_mssql(request):
             with transaction.atomic():
                 Produkt.objects.create(nazwa="Produkt1", cena=100.00, opis="Opis")
                 Produkt.objects.filter(nazwa="Produkt1").update(cena=150.00)
+        except IntegrityError as e:
+            messages.error(request, f"Błąd integralności danych: {str(e)}")
+            raise
         except Exception as e:
             messages.error(request, f"Wystąpił błąd podczas transakcji: {str(e)}")
             raise
+
     result, execution_time, cpu_usage, memory_usage = measure_resources(perform_transaction, "transaction_atomic_mssql")
     messages.success(request, mark_safe(
         f"Transakcja Atomic MSSQL zakończona.<br>"
@@ -286,76 +290,41 @@ def transaction_atomic_mssql(request):
 def transaction_autocommit_mssql(request):
     def perform_transaction():
         try:
-            transaction.set_autocommit(False, using='mssql')
-
-            Produkt.objects.create(nazwa="Produkt2", cena=200.00, opis="Opis")
-            Produkt.objects.filter(nazwa="Produkt2").update(cena=250.00)
-
-            transaction.commit(using='mssql')
+            with transaction.atomic(using='mssql'):
+                Produkt.objects.create(nazwa="Produkt2", cena=200.00, opis="Opis")
+                Produkt.objects.filter(nazwa="Produkt2").update(cena=250.00)
+        except IntegrityError as e:
+            messages.error(request, f"Błąd integralności danych: {str(e)}")
+            raise
         except Exception as e:
-            transaction.rollback(using='mssql')
-            raise e
-        finally:
-            transaction.set_autocommit(True, using='mssql')
+            messages.error(request, f"Wystąpił błąd podczas transakcji: {str(e)}")
+            raise
 
-    try:
-        result, execution_time, cpu_usage, memory_usage = measure_resources(perform_transaction, "transaction_autocommit_mssql")
-        messages.success(request, mark_safe(
-            f"Transakcja Autocommit MSSQL zakończona.<br>"
-            f"Czas wykonania: {execution_time:.3f} ms.<br>"
-            f"Średnie zużycie CPU: {cpu_usage:.4f} %<br>"
-            f"Maksymalne zużycie RAM: {memory_usage:.4f} MB"
-        ))
-    except Exception as e:
-        messages.error(request, f"Wystąpił błąd podczas transakcji: {str(e)}")
-        return redirect('Transactionmssql')
-
+    result, execution_time, cpu_usage, memory_usage = measure_resources(perform_transaction, "transaction_autocommit_mssql")
+    messages.success(request, mark_safe(
+        f"Transakcja Autocommit MSSQL zakończona.<br>"
+        f"Czas wykonania: {execution_time:.3f} ms.<br>"
+        f"Średnie zużycie CPU: {cpu_usage:.4f} %<br>"
+        f"Maksymalne zużycie RAM: {memory_usage:.4f} MB"
+    ))
     return redirect('Transactionmssql')
 
 def transaction_commit_rollback_mssql(request):
     def perform_transaction():
         try:
-            transaction.set_autocommit(False, using='mssql')
-
-            Produkt.objects.create(nazwa="Produkt3", cena=300.00, opis="Opis")
-            Produkt.objects.filter(nazwa="Produkt3").update(cena=350.00)
-
-            transaction.commit(using='mssql')
+            with transaction.atomic(using='mssql'):
+                Produkt.objects.create(nazwa="Produkt3", cena=300.00, opis="Opis")
+                Produkt.objects.filter(nazwa="Produkt3").update(cena=350.00)
+        except IntegrityError as e:
+            messages.error(request, f"Błąd integralności danych: {str(e)}")
+            raise
         except Exception as e:
-            transaction.rollback(using='mssql')
-            raise e
-        finally:
-            transaction.set_autocommit(True, using='mssql')
+            messages.error(request, f"Wystąpił błąd podczas transakcji: {str(e)}")
+            raise
 
-    try:
-        result, execution_time, cpu_usage, memory_usage = measure_resources(perform_transaction, "transaction_commit_rollback_mssql")
-        messages.success(request, mark_safe(
-            f"Transakcja Commit/Rollback MSSQL zakończona.<br>"
-            f"Czas wykonania: {execution_time:.3f} ms.<br>"
-            f"Średnie zużycie CPU: {cpu_usage:.4f} %<br>"
-            f"Maksymalne zużycie RAM: {memory_usage:.4f} MB"
-        ))
-    except Exception as e:
-        messages.error(request, f"Wystąpił błąd podczas transakcji: {str(e)}")
-        return redirect('Transactionmssql')
-
-    return redirect('Transactionmssql')
-
-
-def transaction_savepoint_mssql(request):
-    def perform_transaction():
-        with transaction.atomic():
-            savepoint = transaction.savepoint()
-            try:
-                Produkt.objects.create(nazwa="Produkt4", cena=400.00, opis="Opis")
-                Produkt.objects.filter(nazwa="Produkt4").update(cena=450.00)
-                transaction.savepoint_commit(savepoint)
-            except Exception:
-                transaction.savepoint_rollback(savepoint)
-
-    result, execution_time, cpu_usage, memory_usage = measure_resources(perform_transaction, "transaction_savepoint_mssql")
+    result, execution_time, cpu_usage, memory_usage = measure_resources(perform_transaction, "transaction_commit_rollback_mssql")
     messages.success(request, mark_safe(
-        f"Transakcja Savepoint MSSQL zakończona.<br>"
+        f"Transakcja Commit/Rollback MSSQL zakończona.<br>"
         f"Czas wykonania: {execution_time:.3f} ms.<br>"
         f"Średnie zużycie CPU: {cpu_usage:.4f} %<br>"
         f"Maksymalne zużycie RAM: {memory_usage:.4f} MB"

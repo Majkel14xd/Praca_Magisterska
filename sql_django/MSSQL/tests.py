@@ -1,79 +1,88 @@
 from django.test import TransactionTestCase
 from .models import Produkt
-from django.db import transaction
+from django.db import transaction,IntegrityError
 
+class TransactionMSSQL(TransactionTestCase):
+    databases = {'default', 'mssql'}
 
-class TransactionMSSQLTestCase(TransactionTestCase):
-    databases = {'default','mssql'}
     def setUp(self):
         Produkt.objects.create(nazwa='Produkt1', cena=100.00, opis="Produkt1")
         Produkt.objects.create(nazwa='Produkt2', cena=200.00, opis="Produkt2")
 
-    def test_atomic_transaction_mssql(self):
+    def test_atomic_transaction_success(self):
+        """Test powodzenia transakcji atomic."""
         self.assertEqual(Produkt.objects.count(), 2)
-        self.assertFalse(Produkt.objects.filter(nazwa="Produkt Atomic").exists())
 
         with transaction.atomic():
             Produkt.objects.create(nazwa="Produkt3", cena=100.00, opis="Opis Atomic")
             Produkt.objects.filter(nazwa="Produkt3").update(cena=150.00)
 
         self.assertEqual(Produkt.objects.count(), 3)
-
         produkt = Produkt.objects.get(nazwa="Produkt3")
         self.assertEqual(produkt.cena, 150.00)
 
-    def test_transaction_commit_rollback_mssql(self):
+    def test_atomic_transaction_rollback(self):
+        """Test rollback w przypadku błędu w transakcji atomic."""
+        self.assertEqual(Produkt.objects.count(), 2)
+
         try:
-            transaction.set_autocommit(False, using='mssql')
+            with transaction.atomic(using='mssql'):  # Dodano alias bazy danych
+                Produkt.objects.create(nazwa="Produkt3", cena=100.00, opis="Opis Atomic")
+                raise ValueError("Wymuszony błąd w transakcji")
+        except ValueError:
+            pass
+        self.assertEqual(Produkt.objects.count(), 2)
+
+    def test_transaction_commit_success(self):
+        """Test powodzenia transakcji z ręcznym commit."""
+        transaction.set_autocommit(False, using='mssql')
+
+        try:
             Produkt.objects.create(nazwa="Produkt3", cena=300.00, opis="Opis")
             Produkt.objects.filter(nazwa="Produkt3").update(cena=350.00)
             transaction.commit(using='mssql')
-            produkt = Produkt.objects.get(nazwa="Produkt3")
-            self.assertEqual(produkt.cena, 350.00)
-            self.assertEqual(Produkt.objects.count(), 3)
-
-        except Exception as e:
+        except Exception:
             transaction.rollback(using='mssql')
-            self.assertEqual(Produkt.objects.count(), 2)
-            raise e  
+            self.fail("Transakcja nie powinna się nie powieść")
 
-        finally:
-            transaction.set_autocommit(True, using='mssql')
-            self.assertEqual(Produkt.objects.count(), 3)
+        produkt = Produkt.objects.get(nazwa="Produkt3")
+        self.assertEqual(produkt.cena, 350.00)
+        self.assertEqual(Produkt.objects.count(), 3)
 
-    def test_transaction_savepoint_mssql(self):
-        with transaction.atomic():
-            savepoint = transaction.savepoint()
-            try:
-                Produkt.objects.create(nazwa="Produkt4", cena=400.00, opis="Opis")
-                Produkt.objects.filter(nazwa="Produkt4").update(cena=450.00)
+        transaction.set_autocommit(True, using='mssql')
 
-                transaction.savepoint_commit(savepoint)
+    def test_transaction_commit_rollback(self):
+        """Test rollback w przypadku błędu w transakcji z ręcznym commit."""
+        transaction.set_autocommit(False, using='mssql')
 
-                self.assertEqual(Produkt.objects.count(), 4)
-                self.assertEqual(Produkt.objects.get(nazwa="Produkt4").cena, 450.00)
+        try:
+            Produkt.objects.create(nazwa="Produkt3", cena=300.00, opis="Opis")
+            raise IntegrityError("Wymuszony błąd w transakcji")
+        except IntegrityError:
+            transaction.rollback(using='mssql')
 
-            except Exception:
-                if savepoint:
-                    transaction.savepoint_rollback(savepoint)
+        self.assertEqual(Produkt.objects.count(), 2)  
 
-                self.assertEqual(Produkt.objects.count(), 3)
-                raise
+        transaction.set_autocommit(True, using='mssql')
 
-    def test_transaction_autocommit_mssql(self):
-            try:
-                transaction.set_autocommit(False, using='mssql')
+    def test_transaction_autocommit_success(self):
+        """Test powodzenia transakcji z autocommit."""
+        with transaction.atomic(using='mssql'):
+            Produkt.objects.create(nazwa="Produkt4", cena=400.00, opis="Opis Autocommit")
+            Produkt.objects.filter(nazwa="Produkt4").update(cena=450.00)
 
-                Produkt.objects.create(nazwa="Produkt2", cena=200.00, opis="Opis")
-                Produkt.objects.filter(nazwa="Produkt2").update(cena=250.00)
+        produkt = Produkt.objects.get(nazwa="Produkt4")
+        self.assertEqual(produkt.cena, 450.00)
+        self.assertEqual(Produkt.objects.count(), 3)
 
-                transaction.commit(using='mssql')
-                self.assertEqual(Produkt.objects.count(), 3)
-                self.assertEqual(Produkt.objects.get(nazwa="Produkt2").cena, 250.00)
-            except Exception as e:
-                transaction.rollback(using='mssql')
-                self.assertEqual(Produkt.objects.count(), 3)
-                raise e
-            finally:
-                transaction.set_autocommit(True, using='mssql')
-                self.assertEqual(Produkt.objects.count(), 3)
+    def test_transaction_autocommit_rollback(self):
+        """Test rollback w przypadku błędu w transakcji z autocommit."""
+        try:
+            with transaction.atomic(using='mssql'):
+                Produkt.objects.create(nazwa="Produkt5", cena=500.00, opis="Opis Autocommit")
+                raise ValueError("Wymuszony błąd w transakcji")
+        except ValueError:
+            pass
+
+        self.assertFalse(Produkt.objects.filter(nazwa="Produkt5").exists())  
+        self.assertEqual(Produkt.objects.count(), 2)

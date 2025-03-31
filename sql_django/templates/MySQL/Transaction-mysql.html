@@ -8,7 +8,31 @@
     <link rel="stylesheet" type="text/css" href=" {% static 'style.css' %} " />
   </head>
   <body>
-    <div id="content"><h1>Tranzakcje MySQL</h1></div>
+    <div id="content">
+      <h1>Tranzakcje ACID MySQL</h1>
+      <div class="section" id="section1">
+        <a href="transaction_atomic_mysql"
+          >Transakcja z użyciem transaction.atomic</a
+        >
+      </div>
+      <div class="section" id="section2">
+        <a href="transaction_autocommit_mysql">
+          Transakcja z użyciem transaction.set_autocommit</a
+        >
+      </div>
+      <div class="section" id="section3">
+        <a href="transaction_commit_rollback_mysql"
+          >Transakcja z użyciem transaction.commit i transaction.rollback</a
+        >
+      </div>
+      {% if messages %}
+      <div class="section" id="section8">
+        {% for message in messages %}
+        <p>{{ message|safe }}</p>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
     <div id="wybor"></div>
     <div id="footer">Copyright Michał Lidwa 2025</div>
   </body>

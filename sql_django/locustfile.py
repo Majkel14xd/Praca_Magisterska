@@ -157,7 +157,7 @@ class DatabaseTestUser(HttpUser):
                 writer.writerow([f"{value:.4f}"])
             print(f"Dane zapisane do pliku CSV: {csv_path}")
     
-    def database_scalability_test_mssql_measure_resources(self, func, func_name, *args, **kwargs):
+    def database_scalability_test_measure_resources(self, func, func_name, *args, **kwargs):
         start_time = time.time()
         process = psutil.Process(os.getpid())
 
@@ -206,12 +206,12 @@ class DatabaseTestUser(HttpUser):
     def database_scalability_test_mssql(self):
         size_before = self.get_database_size_mssql()
         print(f"Rozmiar bazy danych przed testem: {size_before:.4f} MB")
-        self.database_scalability_test_mssql_measure_resources(
+        self.database_scalability_test_measure_resources(
             self.client.get,
             "database_scalability_test_mssql",
             f"/api/database_scalability_test_mssql/?operation=insert&num=10000"
         )
-        self.database_scalability_test_mssql_measure_resources(
+        self.database_scalability_test_measure_resources(
             self.client.get,
             "database_scalability_test_mssql",
             "/api/database_scalability_test_mssql/?operation=query"

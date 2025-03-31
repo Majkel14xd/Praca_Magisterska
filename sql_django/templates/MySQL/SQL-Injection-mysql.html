@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SQL Injection MySQL</title>
+    {% load static %}
+    <link rel="stylesheet" type="text/css" href="{% static 'style.css' %}" />
+  </head>
+  <body>
+    <div id="content">
+      <h1>Test SQL Injection MySQL</h1>
+      <form method="post" action="{% url 'SQLInjectionmysql_test' %}">
+        {% csrf_token %}
+        <label for="query">Zapytanie:</label>
+        <input type="text" id="query" name="query" required />
+        <button type="submit">Wykonaj</button>
+      </form>
+      {% if messages %}
+      <div class="section" id="section8">
+        {% for message in messages %}
+        <p>{{ message|safe }}</p>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    <div id="footer">Copyright Michał Lidwa 2025</div>
+  </body>
+</html>

@@ -15,7 +15,7 @@ def CRUDmssql(request):
     return render(request, "MSSQL/CRUD-mssql.html")
 
 def SQLInjectionmssql(request):
-    return render(request, "MSSQL/SQL_Injection-mssql.html")
+    return render(request, "MSSQL/SQL-Injection-mssql.html")
 
 def Transactionmssql(request):
     return render(request, "MSSQL/Transaction-mssql.html")
@@ -24,7 +24,7 @@ def CRUDmysql(request):
     return render(request, "MySQL/CRUD-mysql.html")
 
 def SQLInjectionmysql(request):
-    return render(request, "MySQL/SQL_Injection-mysql.html")
+    return render(request, "MySQL/SQL-Injection-mysql.html")
 
 def Transactionmysql(request):
     return render(request, "MySQL/Transaction-mysql.html")
@@ -33,7 +33,7 @@ def CRUDmssql(request):
     return render(request, "MSSQL/CRUD-mssql.html")
 
 def SQLInjectionoracle(request):
-    return render(request, "Oracle/SQL_Injection-oracle.html")
+    return render(request, "Oracle/SQL-Injection-oracle.html")
 
 def Transactionoracle(request):
     return render(request, "Oracle/Transaction-oracle.html")
