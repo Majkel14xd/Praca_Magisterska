@@ -13,7 +13,6 @@ https://docs.djangoproject.com/en/5.1/ref/settings/
 from pathlib import Path
 import os
 from dotenv import load_dotenv
-import cx_Oracle
 
 load_dotenv()
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -96,10 +95,6 @@ DATABASES = {
         'PASSWORD': os.getenv('DATABASE_ORACLE_PASSWORD'),
         'HOST': 'localhost', 
         'PORT': '1521',
-        'OPTIONS': {
-            'purity': cx_Oracle.ATTR_PURITY_SELF,
-            'mode': cx_Oracle.SYSDBA
-        },
     },
     'mssql': {
         'ENGINE': 'mssql',

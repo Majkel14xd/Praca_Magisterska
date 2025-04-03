@@ -9,12 +9,18 @@ import threading
 from django.db import connections
 import django
 import csv
+import oracledb
+import os
+from dotenv import load_dotenv
 
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))  
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'sql_django.settings') 
 django.setup()
+load_dotenv()
+connection_db_oracle_as_sysadmin = oracledb.connect(user="c##ADMIn", password=os.getenv("DATABASE_ORACLE_PASSWORD"),
+                              host="localhost", port=1521, service_name="djangosql",mode=oracledb.AuthMode.SYSDBA)
 
-class DatabaseTestUser(HttpUser):
+class DatabasesScabilityTest(HttpUser):
     wait_time = between(1, 5)
     def on_start(self):
         self.clear_csv_data()
@@ -129,7 +135,7 @@ class DatabaseTestUser(HttpUser):
         GROUP BY owner
         """
         try:
-            with connections['oracle'].cursor() as cursor:
+            with connection_db_oracle_as_sysadmin.cursor() as cursor:
                 cursor.execute(query_oracle)
                 result = cursor.fetchone()
                 if result:
@@ -215,4 +221,34 @@ class DatabaseTestUser(HttpUser):
             self.client.get,
             "database_scalability_test_mssql",
             "/api/database_scalability_test_mssql/?operation=query"
+        )
+
+    @task(2)
+    def database_scalability_test_mysql(self):
+        size_before = self.get_database_size_mysql()
+        print(f"Rozmiar bazy danych przed testem: {size_before:.4f} MB")
+        self.database_scalability_test_measure_resources(
+            self.client.get,
+            "database_scalability_test_mysql",
+            f"/api/database_scalability_test_mysql/?operation=insert&num=10000"
+        )
+        self.database_scalability_test_measure_resources(
+            self.client.get,
+            "database_scalability_test_mysql",
+            "/api/database_scalability_test_mysql/?operation=query"
+        )
+
+    @task(3)
+    def database_scalability_test_oracle(self):
+        size_before = self.get_database_size_oracle()
+        print(f"Rozmiar bazy danych przed testem: {size_before:.4f} MB")
+        self.database_scalability_test_measure_resources(
+            self.client.get,
+            "database_scalability_test_oracle",
+            f"/api/database_scalability_test_oracle/?operation=insert&num=10000"
+        )
+        self.database_scalability_test_measure_resources(
+            self.client.get,
+            "database_scalability_test_oracle",
+            "/api/database_scalability_test_oracle/?operation=query"
         )

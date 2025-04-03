@@ -156,10 +156,10 @@ def delete_table_mysql(request):
         with connections['default'].cursor() as cursor:
      
 
-            cursor.execute("DROP TABLE IF EXISTS sprzedaz")
-            cursor.execute("DROP TABLE IF EXISTS pracownicy")
-            cursor.execute("DROP TABLE IF EXISTS stanowisko")
-            cursor.execute("DROP TABLE IF EXISTS produkty")
+            cursor.execute("DROP TABLE IF EXISTS sprzedaz;")
+            cursor.execute("DROP TABLE IF EXISTS pracownicy;")
+            cursor.execute("DROP TABLE IF EXISTS stanowisko;")
+            cursor.execute("DROP TABLE IF EXISTS produkty;")
 
     result, execution_time, avg_cpu_usage, memory_usage = measure_resources(delete_table, "delete_table_mysql")
     messages.success(request, mark_safe(
