@@ -21,9 +21,9 @@ def run_locust():
         "locust",
         "-f", "locustfile.py", 
         "--host", "http://localhost:8000", 
-        "-u", "10", 
+        "-u", "25", 
         "-r", "2",   
-        "--run-time", "2m",  
+        "--run-time", "5m",  
         "--headless"
     ]
 
@@ -31,6 +31,12 @@ def run_locust():
         print("Uruchamianie Locusta...")
         subprocess.run(command, check=True)
         print("Testy zakończone.")
+        with connections['mssql'].cursor() as cursor:
+            cursor.execute("COMMIT;")
+        with connections['default'].cursor() as cursor:
+            cursor.execute("COMMIT;")
+        with connections['oracle'].cursor() as cursor:
+            cursor.execute("COMMIT;")
     except subprocess.CalledProcessError as e:
         print(f"Błąd podczas uruchamiania Locusta: {e}")
     except FileNotFoundError:
@@ -85,17 +91,18 @@ def get_database_size_mssql():
         
 def get_database_size_mysql():
         query_mysql = """
-            SELECT
-                table_schema AS DatabaseName,
-                ROUND(
-                    SUM(data_length + index_length) / 1024 / 1024,
-                    2
-                ) AS SizeMB
-            FROM information_schema.tables
-            WHERE
-                table_schema = 'djangosql'
-            GROUP BY
-                table_schema;
+        FLUSH TABLES;
+        SELECT
+            table_schema AS DatabaseName,
+            ROUND(
+                SUM(data_length + index_length) / 1024 / 1024,
+                2
+            ) AS SizeMB
+        FROM information_schema.tables
+        WHERE
+            table_schema = 'djangosql'
+        GROUP BY
+            table_schema;
         """
         try:
             with connections['default'].cursor() as cursor:

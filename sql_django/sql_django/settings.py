@@ -79,7 +79,9 @@ WSGI_APPLICATION = 'sql_django.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.1/ref/settings/#databases
 
+
 DATABASES = {
+    
       'default': {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'djangosql',  
@@ -95,6 +97,12 @@ DATABASES = {
         'PASSWORD': os.getenv('DATABASE_ORACLE_PASSWORD'),
         'HOST': 'localhost', 
         'PORT': '1521',
+    },
+    'oracle_test': {
+        'ENGINE': 'django.db.backends.oracle',
+        'NAME': 'localhost:1521/djangosqlpdb1',
+        'USER': 'django_test',
+        'PASSWORD': os.getenv('DATABASE_ORACLE_PASSWORD'),
     },
     'mssql': {
         'ENGINE': 'mssql',
