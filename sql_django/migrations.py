@@ -7,7 +7,7 @@ import threading
 def monitor_memory_usage(process, interval=0.1):
     memory_usage = []
     while getattr(monitor_memory_usage, "do_monitor", True):
-        memory_usage.append(process.memory_full_info().uss / (1024 * 1024))  # Unikalnie przypisana pamięć w MB
+        memory_usage.append(process.memory_full_info().uss / (1024 * 1024)) 
         time.sleep(interval)
     return memory_usage
 
@@ -33,7 +33,7 @@ def measure_resources(database):
     start_time = time.time()
 
     process = psutil.Process(os.getpid())
-    memory_usage_before = process.memory_full_info().uss / (1024 * 1024)  # MB
+    memory_usage_before = process.memory_full_info().uss / (1024 * 1024) 
     cpu_percent_before = psutil.cpu_percent(interval=None)
 
     memory_usage_data = []
@@ -51,13 +51,13 @@ def measure_resources(database):
     monitor_memory_usage.do_monitor = False
     memory_thread.join()
 
-    memory_usage_after = process.memory_full_info().uss / (1024 * 1024)  # MB
+    memory_usage_after = process.memory_full_info().uss / (1024 * 1024)  
     cpu_percent_after = psutil.cpu_percent(interval=None)
     end_time = time.time()
 
-    execution_time = (end_time - start_time) * 1000  # ms
-    memory_usage = max(memory_usage_data) - memory_usage_before if memory_usage_data else 0.0  # Maksymalne zużycie
-    avg_cpu_usage = (cpu_percent_before + cpu_percent_after) / 2  # Średnie zużycie CPU
+    execution_time = (end_time - start_time) * 1000 
+    memory_usage = max(memory_usage_data) - memory_usage_before if memory_usage_data else 0.0  
+    avg_cpu_usage = (cpu_percent_before + cpu_percent_after) / 2
 
     print(f"\n=== Statystyki dla {database} ===")
     print(f"Czas wykonania: {execution_time:.4f} ms")

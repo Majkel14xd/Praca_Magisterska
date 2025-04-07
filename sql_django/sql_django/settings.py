@@ -79,7 +79,9 @@ WSGI_APPLICATION = 'sql_django.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.1/ref/settings/#databases
 
+
 DATABASES = {
+    
       'default': {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'djangosql',  
@@ -96,13 +98,19 @@ DATABASES = {
         'HOST': 'localhost', 
         'PORT': '1521',
     },
+    'oracle_test': {
+        'ENGINE': 'django.db.backends.oracle',
+        'NAME': 'localhost:1521/djangosqlpdb1',
+        'USER': 'django_test',
+        'PASSWORD': os.getenv('DATABASE_ORACLE_PASSWORD'),
+    },
     'mssql': {
         'ENGINE': 'mssql',
         'NAME': 'djangosql',  
         'USER': 'sa',  
         'PASSWORD': os.getenv('DATABASE_MSSQL_PASSWORD'),
-        'HOST': r'DESKTOP-2V1BHVD\SQLEXPRESS',  
-        #'HOST': r'Komputer-Michal\SQLEXPRESS',  
+        #'HOST': r'DESKTOP-2V1BHVD\SQLEXPRESS',  
+        'HOST': r'Komputer-Michal\SQLEXPRESS',  
         'PORT': '', 
         'OPTIONS': {
             'driver': 'ODBC Driver 17 for SQL Server',  
