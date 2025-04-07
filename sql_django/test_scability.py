@@ -21,8 +21,8 @@ def run_locust():
         "locust",
         "-f", "locustfile.py", 
         "--host", "http://localhost:8000", 
-        "-u", "25", 
-        "-r", "2",   
+        "-u", "30", 
+        "-r", "3",   
         "--run-time", "5m",  
         "--headless"
     ]
@@ -31,11 +31,7 @@ def run_locust():
         print("Uruchamianie Locusta...")
         subprocess.run(command, check=True)
         print("Testy zakończone.")
-        with connections['mssql'].cursor() as cursor:
-            cursor.execute("COMMIT;")
         with connections['default'].cursor() as cursor:
-            cursor.execute("COMMIT;")
-        with connections['oracle'].cursor() as cursor:
             cursor.execute("COMMIT;")
     except subprocess.CalledProcessError as e:
         print(f"Błąd podczas uruchamiania Locusta: {e}")
@@ -91,13 +87,9 @@ def get_database_size_mssql():
         
 def get_database_size_mysql():
         query_mysql = """
-        FLUSH TABLES;
         SELECT
             table_schema AS DatabaseName,
-            ROUND(
-                SUM(data_length + index_length) / 1024 / 1024,
-                2
-            ) AS SizeMB
+                SUM(data_length + index_length) / 1024 / 1024 AS SizeMB
         FROM information_schema.tables
         WHERE
             table_schema = 'djangosql'
@@ -110,7 +102,7 @@ def get_database_size_mysql():
                 result = cursor.fetchone()
                 if result:
                         data_size_mb= result[1]  
-                        print(f"Rozmiar danych bazy mysql: {data_size_mb:.4f} MB")
+                        print(f"Rozmiar danych bazy mysql: {data_size_mb:.8f} MB")
                         return data_size_mb
                 print("Nie znaleziono danych")
                 return 0
@@ -121,7 +113,7 @@ def get_database_size_mysql():
 def get_database_size_oracle():
         query_oracle = """
         SELECT owner AS SchemaName, 
-            ROUND(SUM(bytes) / 1024 / 1024, 2) AS SizeMB 
+            ROUND(SUM(bytes) / 1024 / 1024, 4) AS SizeMB 
         FROM dba_segments 
         WHERE owner = 'C##ADMIN' 
         GROUP BY owner
@@ -164,7 +156,7 @@ if __name__ == "__main__":
     save_to_csv_size_database(size_before_mssql,"before_mssql")
     
     size_before_mysql = get_database_size_mysql()
-    print(f"Rozmiar bazy danych przed testem: {size_before_mysql:.4f} MB")
+    print(f"Rozmiar bazy danych przed testem: {size_before_mysql:.8f} MB")
     save_to_csv_size_database(size_before_mysql,"before_mysql")
 
     size_before_oracle = get_database_size_oracle()
@@ -177,8 +169,8 @@ if __name__ == "__main__":
     print(f"Rozmiar bazy danych po teście: {size_after_mssql:.4f} MB")
     save_to_csv_size_database(size_after_mssql,"after_mssql")
 
-    size_after_mysql = get_database_size_mysql()
-    print(f"Rozmiar bazy danych po teście: {size_after_mysql:.4f} MB")
+    size_after_mysql = get_database_size_mysql()  
+    print(f"Rozmiar bazy danych po teście: {size_after_mysql:.8f} MB")
     save_to_csv_size_database(size_after_mysql,"after_mysql")
 
     size_after_oracle = get_database_size_oracle()
