@@ -76,7 +76,7 @@ def get_database_size_mssql():
                     if detailed_info and len(detailed_info) > 1:
                         data_size_kb = detailed_info[1] 
                         data_size_mb = float(data_size_kb.split()[0]) / 1024
-                        print(f"Rozmiar danych bazy oracle : {data_size_mb:.4f} MB")
+                        print(f"Rozmiar danych bazy oracle : {data_size_mb:.8f} MB")
                         return data_size_mb
                 
                 print("Nie znaleziono danych")
@@ -124,7 +124,7 @@ def get_database_size_oracle():
                 result = cursor.fetchone()
                 if result:
                     data_size_mb = result[1] 
-                    print(f"Rozmiar danych bazy mysql: {data_size_mb:.4f} MB") 
+                    print(f"Rozmiar danych bazy mysql: {data_size_mb:.8f} MB") 
                     return data_size_mb
                 else:
                     print("Nie znaleziono danych")
@@ -144,7 +144,7 @@ def save_to_csv_size_database(value,database_name):
                 writer = csv.writer(file)
                 if not file_exists:
                     writer.writerow(["Wartość (MB)"])
-                writer.writerow([f"{value:.4f}"])
+                writer.writerow([f"{value:.8f}"])
             print(f"Dane zapisane do pliku CSV: {csv_path}")
 
 
@@ -152,7 +152,7 @@ if __name__ == "__main__":
     clear_csv_data()
 
     size_before_mssql = get_database_size_mssql()
-    print(f"Rozmiar bazy danych mssql przed testem: {size_before_mssql:.4f} MB")
+    print(f"Rozmiar bazy danych mssql przed testem: {size_before_mssql:.8f} MB")
     save_to_csv_size_database(size_before_mssql,"before_mssql")
     
     size_before_mysql = get_database_size_mysql()
@@ -160,13 +160,13 @@ if __name__ == "__main__":
     save_to_csv_size_database(size_before_mysql,"before_mysql")
 
     size_before_oracle = get_database_size_oracle()
-    print(f"Rozmiar bazy danych przed testem: {size_before_oracle:.4f} MB")
+    print(f"Rozmiar bazy danych przed testem: {size_before_oracle:.8f} MB")
     save_to_csv_size_database(size_before_oracle,"before_oracle")
 
     run_locust()
 
     size_after_mssql = get_database_size_mssql()
-    print(f"Rozmiar bazy danych po teście: {size_after_mssql:.4f} MB")
+    print(f"Rozmiar bazy danych po teście: {size_after_mssql:.8f} MB")
     save_to_csv_size_database(size_after_mssql,"after_mssql")
 
     size_after_mysql = get_database_size_mysql()  
@@ -174,5 +174,5 @@ if __name__ == "__main__":
     save_to_csv_size_database(size_after_mysql,"after_mysql")
 
     size_after_oracle = get_database_size_oracle()
-    print(f"Rozmiar bazy danych po teście: {size_after_oracle:.4f} MB")
+    print(f"Rozmiar bazy danych po teście: {size_after_oracle:.8f} MB")
     save_to_csv_size_database(size_after_oracle,"after_oracle") 
