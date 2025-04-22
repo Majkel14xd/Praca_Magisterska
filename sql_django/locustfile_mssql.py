@@ -67,29 +67,3 @@ class DatabasesScabilityTest(HttpUser):
             "database_scalability_test_mssql",
             "/api/database_scalability_test_mssql/?operation=query"
         )
-
-    @task(1)
-    def database_scalability_test_mysql(self):
-        self.database_scalability_test_measure_resources(
-            self.client.get,
-            "database_scalability_test_mysql",
-            f"/api/database_scalability_test_mysql/?operation=insert&num=1000"
-        )
-        self.database_scalability_test_measure_resources(
-            self.client.get,
-            "database_scalability_test_mysql",
-            "/api/database_scalability_test_mysql/?operation=query"
-        )
-
-    @task(1)
-    def database_scalability_test_oracle(self):
-        self.database_scalability_test_measure_resources(
-            self.client.get,
-            "database_scalability_test_oracle",
-            f"/api/database_scalability_test_oracle/?operation=insert&num=1000"
-        )
-        self.database_scalability_test_measure_resources(
-            self.client.get,
-            "database_scalability_test_oracle",
-            "/api/database_scalability_test_oracle/?operation=query"
-        )

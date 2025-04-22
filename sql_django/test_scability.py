@@ -16,13 +16,33 @@ load_dotenv()
 connection_db_oracle_as_sysadmin = oracledb.connect(user="c##admin", password=os.getenv('DATABASE_ORACLE_PASSWORD'),
                               host="localhost", port=1521, service_name="djangosql",mode=oracledb.AuthMode.SYSDBA)
 
-def run_locust():
+def run_locust_mssql():
     command = [
         "locust",
-        "-f", "locustfile.py", 
+        "-f", "locustfile_mssql.py", 
         "--host", "http://localhost:8000", 
-        "-u", "30", 
-        "-r", "3",   
+        "-u", "100", 
+        "-r", "2",   
+        "--run-time", "5m",  
+        "--headless"
+    ]
+
+    try:
+        print("Uruchamianie Locusta...")
+        subprocess.run(command, check=True)
+        print("Testy zakończone.")
+    except subprocess.CalledProcessError as e:
+        print(f"Błąd podczas uruchamiania Locusta: {e}")
+    except FileNotFoundError:
+        print("Nie znaleziono Locusta. Upewnij się, że Locust jest zainstalowany i dostępny w PATH.")
+
+def run_locust_mysql():
+    command = [
+        "locust",
+        "-f", "locustfile_mysql.py", 
+        "--host", "http://localhost:8000", 
+        "-u", "100", 
+        "-r", "2",   
         "--run-time", "5m",  
         "--headless"
     ]
@@ -37,6 +57,28 @@ def run_locust():
         print(f"Błąd podczas uruchamiania Locusta: {e}")
     except FileNotFoundError:
         print("Nie znaleziono Locusta. Upewnij się, że Locust jest zainstalowany i dostępny w PATH.")
+
+
+def run_locust_oracle():
+    command = [
+        "locust",
+        "-f", "locustfile_oracle.py", 
+        "--host", "http://localhost:8000", 
+        "-u", "100", 
+        "-r", "2",   
+        "--run-time", "5m",  
+        "--headless"
+    ]
+
+    try:
+        print("Uruchamianie Locusta...")
+        subprocess.run(command, check=True)
+        print("Testy zakończone.")
+    except subprocess.CalledProcessError as e:
+        print(f"Błąd podczas uruchamiania Locusta: {e}")
+    except FileNotFoundError:
+        print("Nie znaleziono Locusta. Upewnij się, że Locust jest zainstalowany i dostępny w PATH.")
+
 
 def clear_csv_data():
         files_to_delete = [
@@ -163,7 +205,14 @@ if __name__ == "__main__":
     print(f"Rozmiar bazy danych przed testem: {size_before_oracle:.8f} MB")
     save_to_csv_size_database(size_before_oracle,"before_oracle")
 
-    run_locust()
+    print(f"Test skalownosci mssql")
+    run_locust_mssql()
+
+    print(f"Test skalownosci msyql")
+    run_locust_mysql()
+
+    print(f"Test skalownosci oracle")
+    run_locust_oracle()
 
     size_after_mssql = get_database_size_mssql()
     print(f"Rozmiar bazy danych po teście: {size_after_mssql:.8f} MB")

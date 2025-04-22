@@ -1,0 +1,36 @@
+@startuml
+entity "Produkty" as Produkty {
+    + id <<PK>>
+    --
+    nazwa
+    cena
+    opis
+}
+
+entity "Stanowisko" as Stanowisko {
+    + id <<PK>>
+    --
+    stanowisko
+    opis
+}
+
+entity "Pracownicy" as Pracownicy {
+    + id <<PK>>
+    --
+    imie
+    nazwisko
+    id_stanowiska <<FK>>
+}
+
+entity "Sprzedaz" as Sprzedaz {
+    + id <<PK>>
+    --
+    id_pracownika <<FK>>
+    id_produktu <<FK>>
+    data_sprzedazy
+}
+
+Stanowisko ||--o{ Pracownicy : "id_stanowiska"
+Pracownicy ||--o{ Sprzedaz : "id_pracownika"
+Produkty ||--|{ Sprzedaz : "id_produktu"
+@enduml
