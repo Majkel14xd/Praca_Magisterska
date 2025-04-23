@@ -192,7 +192,7 @@ def save_to_csv_size_database(value,database_name):
                 writer.writerow([f"{value:.8f}"])
             print(f"Dane zapisane do pliku CSV: {csv_path}")
 
-  def save_avg_scalability_to_csv(filename):
+def save_avg_scalability_to_csv(filename):
         import pandas as pd
         base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'Results_csv'))
         csv_path = os.path.join(base_dir, filename)
