@@ -85,6 +85,9 @@ def clear_csv_data():
             "database_scalability_test_mssql.csv",
             "database_scalability_test_oracle.csv",
             "database_scalability_test_mysql.csv",
+            "database_scalability_test_mssql_avg.csv",
+            "database_scalability_test_oracle_avg.csv",
+            "database_scalability_test_mysql_avg.csv",
             "database_size_before_mssql.csv",
             "database_size_before_mysql.csv",
             "database_size_before_oracle.csv",
@@ -189,6 +192,22 @@ def save_to_csv_size_database(value,database_name):
                 writer.writerow([f"{value:.8f}"])
             print(f"Dane zapisane do pliku CSV: {csv_path}")
 
+  def save_avg_scalability_to_csv(filename):
+        import pandas as pd
+        base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'Results_csv'))
+        csv_path = os.path.join(base_dir, filename)
+        if not os.path.exists(csv_path):
+            print(f"Plik nie istnieje: {csv_path}")
+            return
+        df = pd.read_csv(csv_path, sep=';')
+        avg_row = df.mean(numeric_only=True)
+        avg_row = avg_row.round(4)
+        avg_csv_path = csv_path.replace('.csv', 'c')
+        with open(avg_csv_path, mode='w', newline='', encoding='utf-8') as file:
+            writer = csv.writer(file, delimiter=';')
+            writer.writerow(df.columns)
+            writer.writerow(avg_row)
+        print(f"Średnie zapisane do pliku: {avg_csv_path}")
 
 if __name__ == "__main__":
     clear_csv_data()
@@ -225,3 +244,7 @@ if __name__ == "__main__":
     size_after_oracle = get_database_size_oracle()
     print(f"Rozmiar bazy danych po teście: {size_after_oracle:.8f} MB")
     save_to_csv_size_database(size_after_oracle,"after_oracle") 
+
+    save_avg_scalability_to_csv("database_scalability_test_mssql.csv")
+    save_avg_scalability_to_csv("database_scalability_test_mysql.csv")
+    save_avg_scalability_to_csv("database_scalability_test_oracle.csv")
