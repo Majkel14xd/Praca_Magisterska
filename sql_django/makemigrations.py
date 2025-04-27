@@ -7,7 +7,7 @@ import subprocess
 def monitor_memory_usage(process, interval=0.1):
     memory_usage = []
     while getattr(monitor_memory_usage, "do_monitor", True):
-        memory_usage.append(process.memory_full_info().uss / (1024 * 1024))  # Unikalnie przypisana pamięć w MB
+        memory_usage.append(process.memory_full_info().uss / (1024 * 1024))  
         time.sleep(interval)
     return memory_usage
 

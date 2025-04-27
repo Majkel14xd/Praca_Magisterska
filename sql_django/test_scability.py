@@ -108,27 +108,25 @@ def clear_csv_data():
                 print(f"Plik nie istnieje: {file_name}")
 
 def get_database_size_mssql():
-        query_mssql = """
-        USE djangosql;
-        EXEC sp_spaceused @updateusage = N'TRUE';
-        """
-        try:
-            with connections['mssql'].cursor() as cursor:
-                cursor.execute(query_mssql)
-                
-                if cursor.nextset() and cursor.nextset():
-                    detailed_info = cursor.fetchone()
-                    if detailed_info and len(detailed_info) > 1:
-                        data_size_kb = detailed_info[1] 
-                        data_size_mb = float(data_size_kb.split()[0]) / 1024
-                        print(f"Rozmiar danych bazy oracle : {data_size_mb:.8f} MB")
-                        return data_size_mb
-                
-                print("Nie znaleziono danych")
-                return 0
-        except Exception as e:
-            print(f"Błąd podczas pomiaru rozmiaru danych: {e}")
+    query_mssql = """
+    SELECT 
+        SUM(CASE WHEN type_desc = 'LOG' THEN 0 ELSE FILEPROPERTY(name, 'SpaceUsed') END) * 8.0 / 1024 AS data_used_mb
+    FROM sys.master_files
+    WHERE database_id = DB_ID();
+    """
+    try:
+        with connections['mssql'].cursor() as cursor:
+            cursor.execute(query_mssql)
+            result = cursor.fetchone()
+            if result and result[0] is not None:
+                data_size_mb = float(result[0])
+                print(f"Rozmiar danych bazy MSSQL: {data_size_mb:.8f} MB")
+                return data_size_mb
+            print("Nie znaleziono danych")
             return 0
+    except Exception as e:
+        print(f"Błąd podczas pomiaru rozmiaru danych: {e}")
+        return 0
         
 def get_database_size_mysql():
         query_mysql = """
@@ -158,7 +156,7 @@ def get_database_size_mysql():
 def get_database_size_oracle():
         query_oracle = """
         SELECT owner AS SchemaName, 
-            ROUND(SUM(bytes) / 1024 / 1024, 4) AS SizeMB 
+            ROUND(SUM(bytes) / 1024 / 1024, 8) AS SizeMB 
         FROM dba_segments 
         WHERE owner = 'C##ADMIN' 
         GROUP BY owner
@@ -224,13 +222,13 @@ if __name__ == "__main__":
     print(f"Rozmiar bazy danych przed testem: {size_before_oracle:.8f} MB")
     save_to_csv_size_database(size_before_oracle,"before_oracle")
 
-    print(f"Test skalownosci mssql")
+    print(f"Test skalowalności mssql")
     run_locust_mssql()
 
-    print(f"Test skalownosci msyql")
+    print(f"Test skalowalności msyql")
     run_locust_mysql()
 
-    print(f"Test skalownosci oracle")
+    print(f"Test skalowalności oracle")
     run_locust_oracle()
 
     size_after_mssql = get_database_size_mssql()
