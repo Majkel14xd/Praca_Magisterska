@@ -167,7 +167,7 @@ def get_database_size_oracle():
                 result = cursor.fetchone()
                 if result:
                     data_size_mb = result[1] 
-                    print(f"Rozmiar danych bazy mysql: {data_size_mb:.8f} MB") 
+                    print(f"Rozmiar danych bazy oracle: {data_size_mb:.8f} MB") 
                     return data_size_mb
                 else:
                     print("Nie znaleziono danych")
@@ -200,7 +200,7 @@ def save_avg_scalability_to_csv(filename):
         df = pd.read_csv(csv_path, sep=';')
         avg_row = df.mean(numeric_only=True)
         avg_row = avg_row.round(4)
-        avg_csv_path = csv_path.replace('.csv', 'c')
+        avg_csv_path = csv_path.replace('.csv', '_avg.csv')
         with open(avg_csv_path, mode='w', newline='', encoding='utf-8') as file:
             writer = csv.writer(file, delimiter=';')
             writer.writerow(df.columns)
