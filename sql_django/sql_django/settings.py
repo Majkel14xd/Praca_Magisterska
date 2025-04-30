@@ -115,9 +115,6 @@ DATABASES = {
         'OPTIONS': {
             'driver': 'ODBC Driver 17 for SQL Server',  
         },
-           'TEST': {
-            'DEPENDENCIES': [],  
-        },
     },
 }
 DATABASE_ROUTERS = ['sql_django.db_routers.MySQL', 'sql_django.db_routers.Oracle', 'sql_django.db_routers.MSSQL']
