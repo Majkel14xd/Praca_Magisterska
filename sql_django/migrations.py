@@ -13,7 +13,7 @@ def monitor_memory_usage(process, interval=0.1):
 
 def run_migrations(database):
     try:
-        result = subprocess.run(["python", "manage.py", "migrate", f"--database={database}"], capture_output=True, text=True, check=True)
+        result = subprocess.run(["python", "manage.py", "migrate    ", f"--database={database}"], capture_output=True, text=True, check=True)
         output = result.stdout
         errors = result.stderr if result.stderr else "Brak błędów."
     except subprocess.CalledProcessError as e:
