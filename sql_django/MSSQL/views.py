@@ -152,7 +152,6 @@ def create_table_mssql(request):
 def delete_table_mssql(request):
     def delete_table():
         with connections['mssql'].cursor() as cursor:
-            # Usuwanie kluczy obcych
             cursor.execute("""
                 IF EXISTS (SELECT 1 FROM sys.foreign_keys WHERE name = 'FK_pracownicy_stanowisko')
                 ALTER TABLE pracownicy DROP CONSTRAINT FK_pracownicy_stanowisko
@@ -165,8 +164,6 @@ def delete_table_mssql(request):
                 IF EXISTS (SELECT 1 FROM sys.foreign_keys WHERE name = 'FK_sprzedaz_produkty')
                 ALTER TABLE sprzedaz DROP CONSTRAINT FK_sprzedaz_produkty
             """)
-
-            # Usuwanie tabel w odpowiedniej kolejności
             cursor.execute("DROP TABLE IF EXISTS sprzedaz")
             cursor.execute("DROP TABLE IF EXISTS pracownicy")
             cursor.execute("DROP TABLE IF EXISTS stanowisko")
