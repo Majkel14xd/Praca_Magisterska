@@ -115,6 +115,17 @@ DATABASES = {
         'OPTIONS': {
             'driver': 'ODBC Driver 17 for SQL Server',  
         },
+        'mssql_test_user_full': {
+        'ENGINE': 'mssql',
+        'NAME': 'djangosql',  
+        'USER': 'sa',  
+        'PASSWORD': os.getenv('DATABASE_MSSQL_PASSWORD'),
+        #'HOST': r'DESKTOP-2V1BHVD\SQLEXPRESS',  
+        'HOST': r'Komputer-Michal\SQLEXPRESS',  
+        'PORT': '', 
+        'OPTIONS': {
+            'driver': 'ODBC Driver 17 for SQL Server',  
+        },
     },
 }
 DATABASE_ROUTERS = ['sql_django.db_routers.MySQL', 'sql_django.db_routers.Oracle', 'sql_django.db_routers.MSSQL']
