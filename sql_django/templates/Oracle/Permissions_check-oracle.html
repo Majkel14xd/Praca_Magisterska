@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Permission Oracle</title>
+    {% load static %}
+    <link rel="stylesheet" type="text/css" href="{% static 'style.css' %}" />
+  </head>
+  <body>
+    <div id="content">
+      <h1>Wyniki sprawdzenia uprawnień Oracle</h1>
+      {% if messages %} {% for message in messages %}
+      <div class="message {% if message.tags %}{{ message.tags }}{% endif %}">
+        {{ message|safe }}
+      </div>
+      {% endfor %} {% else %}
+      <p>Brak wyników do wyświetlenia.</p>
+      {% endif %}
+      <a href="{% url 'check_permissions_oracle_test' %}">Sprawdź</a>
+      <a href="/oracle">Powrót</a>
+    </div>
+    <div id="footer">Copyright Michał Lidwa 2025</div>
+  </body>
+</html>

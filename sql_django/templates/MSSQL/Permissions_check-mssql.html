@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Permission MSSQL</title>
+    {% load static %}
+    <link rel="stylesheet" type="text/css" href="{% static 'style.css' %}" />
+  </head>
+  <body>
+    <div id="content">
+      <h1>Wyniki sprawdzenia uprawnień MSSQL</h1>
+      {% if messages %} {% for message in messages %}
+      <div class="message {% if message.tags %}{{ message.tags }}{% endif %}">
+        {{ message|safe }}
+      </div>
+      {% endfor %} {% else %}
+      <p>Brak wyników do wyświetlenia.</p>
+      {% endif %}
+      <a href="{% url 'check_permissions_mssql_test' %}">Sprawdź</a>
+      <a href="/mssql">Powrót</a>
+    </div>
+    <div id="footer">Copyright Michał Lidwa 2025</div>
+  </body>
+</html>

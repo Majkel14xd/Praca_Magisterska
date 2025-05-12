@@ -53,4 +53,10 @@ urlpatterns = [
     path("oracle/Transaction/transaction_autocommit_oracle", oracle_views.transaction_autocommit_oracle, name="transaction_autocommit_oracle"),
     path("oracle/Transaction/transaction_commit_rollback_oracle", oracle_views.transaction_commit_rollback_oracle, name="transaction_commit_rollback_oracle"),
     path('api/database_scalability_test_oracle/', oracle_views.database_scalability_test_oracle, name="database_scalability_test_oracle"),
+    path('mssql/Check_permissions_mssql/', sqlapp_views.Check_permissions_mssql, name='Check_permissions_mssql'),
+    path('mssql/Check_permissions_mssql/check_permissions_mssql_test/', mssql_views.check_permissions_mssql_test, name='check_permissions_mssql_test'),
+    path('mysql/Check_permissions_mysql/', sqlapp_views.Check_permissions_mysql, name='Check_permissions_mysql'),
+    path('mysql/Check_permissions_mysql/check_permissions_mysql_test/', mysql_views.check_permissions_mysql_test, name='check_permissions_mysql_test'),
+    path('oracle/Check_permissions_oracle/', sqlapp_views.Check_permissions_oracle, name='Check_permissions_oracle'),
+    path('oracle/Check_permissions_oracle/check_permissions_oracle_test/', oracle_views.check_permissions_oracle_test, name='check_permissions_oracle_test'),
 ]

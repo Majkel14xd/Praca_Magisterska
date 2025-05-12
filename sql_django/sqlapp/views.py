@@ -41,3 +41,12 @@ def Transactionoracle(request):
 def CRUDoracle(request):
     return render(request, "Oracle/CRUD-oracle.html")
 
+def Check_permissions_mssql(request):
+   return render(request, 'MSSQL/Permissions_check-mssql.html')    
+
+def Check_permissions_mysql(request):
+   return render(request, 'MySQL/Permissions_check-mysql.html')    
+
+def Check_permissions_oracle(request):
+   return render(request, 'Oracle/Permissions_check-oracle.html')    
+

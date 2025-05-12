@@ -82,7 +82,7 @@ WSGI_APPLICATION = 'sql_django.wsgi.application'
 
 DATABASES = {
     
-      'default': {
+    'default': {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'djangosql',  
         'USER': 'Majkel14xd',  
@@ -110,22 +110,95 @@ DATABASES = {
         'USER': 'sa',  
         'PASSWORD': os.getenv('DATABASE_MSSQL_PASSWORD'),
         #'HOST': r'DESKTOP-2V1BHVD\SQLEXPRESS',  
-        'HOST': r'Komputer-Michal\SQLEXPRESS',  
+        'HOST': r'Komputer-Michal\SQLEXPRESS',   
         'PORT': '', 
         'OPTIONS': {
             'driver': 'ODBC Driver 17 for SQL Server',  
         },
-        'mssql_test_user_full': {
+    },
+    'mssql_userfull': {
         'ENGINE': 'mssql',
         'NAME': 'djangosql',  
-        'USER': 'sa',  
-        'PASSWORD': os.getenv('DATABASE_MSSQL_PASSWORD'),
+        'USER': 'fulluser',  
+        'PASSWORD': 'fullpass',
+        #'HOST': r'DESKTOP-2V1BHVD\SQLEXPRESS',  
+        'HOST': r'Komputer-Michal\SQLEXPRESS',    
+        'PORT': '', 
+        'OPTIONS': {
+            'driver': 'ODBC Driver 17 for SQL Server',  
+        },
+    },
+    'mssql_userbasic': {
+        'ENGINE': 'mssql',
+        'NAME': 'djangosql',  
+        'USER': 'basicuser',  
+        'PASSWORD': 'basicpass',
         #'HOST': r'DESKTOP-2V1BHVD\SQLEXPRESS',  
         'HOST': r'Komputer-Michal\SQLEXPRESS',  
         'PORT': '', 
         'OPTIONS': {
             'driver': 'ODBC Driver 17 for SQL Server',  
         },
+    },
+    'mssql_nouser': {
+        'ENGINE': 'mssql',
+        'NAME': 'djangosql',  
+        'USER': 'nouser',  
+        'PASSWORD': 'nopass',
+        #'HOST': r'DESKTOP-2V1BHVD\SQLEXPRESS',  
+        'HOST': r'Komputer-Michal\SQLEXPRESS',  
+        'PORT': '', 
+        'OPTIONS': {
+            'driver': 'ODBC Driver 17 for SQL Server',  
+        },
+    },
+      'mysql_userfull': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'djangosql',  
+        'USER': 'fulluser',  
+        'PASSWORD': 'fullpass',
+        'HOST': 'localhost',  
+        'PORT': '3306', 
+    },
+      'mysql_userbasic': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'djangosql',  
+        'USER': 'basicuser',  
+        'PASSWORD': 'basicpass',
+        'HOST': 'localhost',  
+        'PORT': '3306', 
+    },
+      'mysql_nouser': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': 'djangosql',  
+        'USER': 'nouser',  
+        'PASSWORD': 'nopass',
+        'HOST': 'localhost',  
+        'PORT': '3306', 
+    },
+    'oracle_userfull': {
+        'ENGINE': 'django.db.backends.oracle',
+        'NAME': 'djangosql', 
+        'USER': 'c##fulluser', 
+        'PASSWORD': "fullpass",
+        'HOST': 'localhost', 
+        'PORT': '1521',
+    },
+    'oracle_userbasic': {
+        'ENGINE': 'django.db.backends.oracle',
+        'NAME': 'djangosql', 
+        'USER': 'c##basicuser', 
+        'PASSWORD': "basicpass",
+        'HOST': 'localhost', 
+        'PORT': '1521',
+    },
+     'oracle_nouser': {
+        'ENGINE': 'django.db.backends.oracle',
+        'NAME': 'nouser', 
+        'USER': 'c##nouser', 
+        'PASSWORD': "nopass",
+        'HOST': 'localhost', 
+        'PORT': '1521',
     },
 }
 DATABASE_ROUTERS = ['sql_django.db_routers.MySQL', 'sql_django.db_routers.Oracle', 'sql_django.db_routers.MSSQL']

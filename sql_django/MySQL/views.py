@@ -3,7 +3,7 @@ from django.contrib import messages
 from django.utils.safestring import mark_safe
 from django.db import connections
 from .models import *
-from django.db import transaction,IntegrityError
+from django.db import transaction,IntegrityError, connection, DatabaseError
 import time
 import psutil
 import os
@@ -13,6 +13,7 @@ from django.db.models import Count, Sum
 from django.http import JsonResponse
 from faker import Faker 
 import random
+from django.utils import timezone
 
 fake = Faker()
 
@@ -369,3 +370,43 @@ def database_scalability_test_mysql(request):
 
     else:
         return JsonResponse({"error": "Nieznana operacja. Użyj 'operation=insert' lub 'operation=query'."}, status=400)
+    
+
+def check_permissions_mysql_test(request):
+    users = {
+        'admin_query': 'mysql_userfull',
+        'basic_query': 'mysql_userbasic',
+        'restricted_query': 'mysql_nouser',
+    }
+
+    try:
+        with connections[users['admin_query']].cursor() as cursor:
+            cursor.execute("SELECT schema_name FROM information_schema.schemata;")
+            data = cursor.fetchall()
+            messages.success(request, f"[fulluser] OK, znaleziono {len(data)} baz danych MSSQL")
+    except DatabaseError as e:
+        messages.error(request, f"[fulluser] Błąd: {str(e)}")
+
+    try:
+            exists = Produkt.objects.using('mssql_userbasic').exists()
+            if exists:
+                messages.success(request, "[basicuser] OK, produkt istnieje")
+            else:
+                messages.success(request, "[basicuser] OK, brak produktów")
+    except DatabaseError as e:
+            messages.error(request, f"[basicuser] Błąd: {str(e)}")
+
+    try:
+        produkt = Produkt.objects.using(users['restricted_query']).first()
+        if produkt:
+            Sprzedaz.objects.using(users['restricted_query']).create(
+                id_pracownika=None,
+                id_produktu=produkt,
+                data_sprzedazy=timezone.now()
+            )
+            messages.success(request, "[nouser] OK – zapisano dane")
+        else:
+            messages.warning(request, "[nouser] Brak produktu do testu zapisu")
+    except DatabaseError as e:
+        messages.error(request, f"[nouser] Błąd: {str(e)}")
+    return redirect('Check_permissions_mysql') 
