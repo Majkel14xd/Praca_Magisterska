@@ -3,7 +3,7 @@ from .models import Produkt
 from django.db import transaction,IntegrityError
 
 class TransactionMySQL(TransactionTestCase):
-    databases = {'default', 'mssql'}
+    databases = {'default'}
 
     def setUp(self):
         Produkt.objects.create(nazwa='Produkt1', cena=100.00, opis="Produkt1")
