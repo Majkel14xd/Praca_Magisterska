@@ -121,8 +121,8 @@ DATABASES = {
         'NAME': 'djangosql',  
         'USER': 'fulluser',  
         'PASSWORD': 'fullpass',
-        #'HOST': r'DESKTOP-2V1BHVD\SQLEXPRESS',  
-        'HOST': r'Komputer-Michal\SQLEXPRESS',    
+        'HOST': r'DESKTOP-2V1BHVD\SQLEXPRESS',  
+        #'HOST': r'Komputer-Michal\SQLEXPRESS',    
         'PORT': '', 
         'OPTIONS': {
             'driver': 'ODBC Driver 17 for SQL Server',  
@@ -133,8 +133,8 @@ DATABASES = {
         'NAME': 'djangosql',  
         'USER': 'basicuser',  
         'PASSWORD': 'basicpass',
-        #'HOST': r'DESKTOP-2V1BHVD\SQLEXPRESS',  
-        'HOST': r'Komputer-Michal\SQLEXPRESS',  
+        'HOST': r'DESKTOP-2V1BHVD\SQLEXPRESS',  
+        #'HOST': r'Komputer-Michal\SQLEXPRESS',  
         'PORT': '', 
         'OPTIONS': {
             'driver': 'ODBC Driver 17 for SQL Server',  
@@ -145,8 +145,8 @@ DATABASES = {
         'NAME': 'djangosql',  
         'USER': 'nouser',  
         'PASSWORD': 'nopass',
-        #'HOST': r'DESKTOP-2V1BHVD\SQLEXPRESS',  
-        'HOST': r'Komputer-Michal\SQLEXPRESS',  
+        'HOST': r'DESKTOP-2V1BHVD\SQLEXPRESS',  
+        #'HOST': r'Komputer-Michal\SQLEXPRESS',  
         'PORT': '', 
         'OPTIONS': {
             'driver': 'ODBC Driver 17 for SQL Server',  

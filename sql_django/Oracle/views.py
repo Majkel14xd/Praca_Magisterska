@@ -409,7 +409,7 @@ def check_permissions_oracle_test(request):
         with connections[users['admin_query']].cursor() as cursor:
             cursor.execute("SELECT username FROM all_users;")
             data = cursor.fetchall()
-            messages.success(request, f"[fulluser] OK, znaleziono {len(data)} baz danych MSSQL")
+            messages.success(request, f"[fulluser] OK, znaleziono {len(data)} baz danych Oracle")
     except DatabaseError as e:
         messages.error(request, f"[fulluser] Błąd: {str(e)}")
 

@@ -383,12 +383,12 @@ def check_permissions_mysql_test(request):
         with connections[users['admin_query']].cursor() as cursor:
             cursor.execute("SELECT schema_name FROM information_schema.schemata;")
             data = cursor.fetchall()
-            messages.success(request, f"[fulluser] OK, znaleziono {len(data)} baz danych MSSQL")
+            messages.success(request, f"[fulluser] OK, znaleziono {len(data)} baz danych MySQL")
     except DatabaseError as e:
         messages.error(request, f"[fulluser] Błąd: {str(e)}")
 
     try:
-            exists = Produkt.objects.using('mssql_userbasic').exists()
+            exists = Produkt.objects.using('mysql_userbasic').exists()
             if exists:
                 messages.success(request, "[basicuser] OK, produkt istnieje")
             else:
