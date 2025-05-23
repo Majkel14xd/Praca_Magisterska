@@ -25,7 +25,7 @@ class TransactionOracle(TransactionTestCase):
         self.assertEqual(Produkt.objects.count(), 2)
 
         try:
-            with transaction.atomic(using='oracle_test'):  
+            with transaction.atomic(using='oracle'):  
                 Produkt.objects.create(nazwa="Produkt3", cena=100.00, opis="Opis Atomic")
                 raise ValueError("Wymuszony błąd w transakcji")
         except ValueError:
@@ -34,39 +34,39 @@ class TransactionOracle(TransactionTestCase):
 
     def test_transaction_commit_success(self):
         """Test powodzenia transakcji z ręcznym commit."""
-        transaction.set_autocommit(False, using='oracle_test')
+        transaction.set_autocommit(False, using='oracle')
 
         try:
             Produkt.objects.create(nazwa="Produkt3", cena=300.00, opis="Opis")
             Produkt.objects.filter(nazwa="Produkt3").update(cena=350.00)
-            transaction.commit(using='oracle_test')
+            transaction.commit(using='oracle')
         except Exception:
-            transaction.rollback(using='oracle_test')
+            transaction.rollback(using='oracle')
             self.fail("Transakcja nie powinna się nie powieść")
 
         produkt = Produkt.objects.get(nazwa="Produkt3")
         self.assertEqual(produkt.cena, 350.00)
         self.assertEqual(Produkt.objects.count(), 3)
 
-        transaction.set_autocommit(True, using='oracle_test')
+        transaction.set_autocommit(True, using='oracle')
 
     def test_transaction_commit_rollback(self):
         """Test rollback w przypadku błędu w transakcji z ręcznym commit."""
-        transaction.set_autocommit(False, using='oracle_test')
+        transaction.set_autocommit(False, using='oracle')
 
         try:
             Produkt.objects.create(nazwa="Produkt3", cena=300.00, opis="Opis")
             raise IntegrityError("Wymuszony błąd w transakcji")
         except IntegrityError:
-            transaction.rollback(using='oracle_test')
+            transaction.rollback(using='oracle')
 
         self.assertEqual(Produkt.objects.count(), 2)  
 
-        transaction.set_autocommit(True, using='oracle_test')
+        transaction.set_autocommit(True, using='oracle')
 
     def test_transaction_autocommit_success(self):
         """Test powodzenia transakcji z autocommit."""
-        with transaction.atomic(using='oracle_test'):
+        with transaction.atomic(using='oracle'):
             Produkt.objects.create(nazwa="Produkt4", cena=400.00, opis="Opis Autocommit")
             Produkt.objects.filter(nazwa="Produkt4").update(cena=450.00)
 
@@ -77,7 +77,7 @@ class TransactionOracle(TransactionTestCase):
     def test_transaction_autocommit_rollback(self):
         """Test rollback w przypadku błędu w transakcji z autocommit."""
         try:
-            with transaction.atomic(using='oracle_test'):
+            with transaction.atomic(using='oracle'):
                 Produkt.objects.create(nazwa="Produkt5", cena=500.00, opis="Opis Autocommit")
                 raise ValueError("Wymuszony błąd w transakcji")
         except ValueError:
