@@ -43,9 +43,9 @@ def measure_resources(func, operation_name, *args, **kwargs):
     cpu_percent_after = psutil.cpu_percent(interval=None)
     end_time = time.time()
 
-    execution_time = (end_time - start_time) * 1000  # ms
-    memory_usage = max(memory_usage_data) - memory_usage_before if memory_usage_data else 0.0  # Maksymalne zużycie
-    avg_cpu_usage = (cpu_percent_before + cpu_percent_after) / 2  # Średnie zużycie CPU
+    execution_time = (end_time - start_time) * 1000
+    memory_usage = max(memory_usage_data) - memory_usage_before if memory_usage_data else 0.0 
+    avg_cpu_usage = (cpu_percent_before + cpu_percent_after) / 2  
 
     base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', 'Results_csv'))
     os.makedirs(base_dir, exist_ok=True)

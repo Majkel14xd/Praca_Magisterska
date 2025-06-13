@@ -9,7 +9,6 @@ class TransactionOracle(TransactionTestCase):
         Produkt.objects.create(nazwa='Produkt2', cena=200.00, opis="Produkt2")
 
     def test_atomic_transaction_success(self):
-        """Test powodzenia transakcji atomic."""
         self.assertEqual(Produkt.objects.count(), 2)
 
         with transaction.atomic():
@@ -21,7 +20,6 @@ class TransactionOracle(TransactionTestCase):
         self.assertEqual(produkt.cena, 150.00)
 
     def test_atomic_transaction_rollback(self):
-        """Test rollback w przypadku błędu w transakcji atomic."""
         self.assertEqual(Produkt.objects.count(), 2)
 
         try:
@@ -33,7 +31,6 @@ class TransactionOracle(TransactionTestCase):
         self.assertEqual(Produkt.objects.count(), 2)
 
     def test_transaction_commit_success(self):
-        """Test powodzenia transakcji z ręcznym commit."""
         transaction.set_autocommit(False, using='oracle')
 
         try:
@@ -51,7 +48,6 @@ class TransactionOracle(TransactionTestCase):
         transaction.set_autocommit(True, using='oracle')
 
     def test_transaction_commit_rollback(self):
-        """Test rollback w przypadku błędu w transakcji z ręcznym commit."""
         transaction.set_autocommit(False, using='oracle')
 
         try:
@@ -65,7 +61,6 @@ class TransactionOracle(TransactionTestCase):
         transaction.set_autocommit(True, using='oracle')
 
     def test_transaction_autocommit_success(self):
-        """Test powodzenia transakcji z autocommit."""
         with transaction.atomic(using='oracle'):
             Produkt.objects.create(nazwa="Produkt4", cena=400.00, opis="Opis Autocommit")
             Produkt.objects.filter(nazwa="Produkt4").update(cena=450.00)
@@ -75,7 +70,6 @@ class TransactionOracle(TransactionTestCase):
         self.assertEqual(Produkt.objects.count(), 3)
 
     def test_transaction_autocommit_rollback(self):
-        """Test rollback w przypadku błędu w transakcji z autocommit."""
         try:
             with transaction.atomic(using='oracle'):
                 Produkt.objects.create(nazwa="Produkt5", cena=500.00, opis="Opis Autocommit")
